@@ -1,0 +1,52 @@
+# Pre-commit hooks configuration for Flask portfolio website
+# Run 'pre-commit install' to set up the git hook scripts
+
+repos:
+  # Ruff - Fast Python linter and formatter
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.3.4
+    hooks:
+      # Run the linter
+      - id: ruff
+        args: [--fix]
+      # Run the formatter
+      - id: ruff-format
+
+  # Pre-commit hooks
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.5.0
+    hooks:
+      # Prevent giant files from being committed
+      - id: check-added-large-files
+        args: ['--maxkb=1000']
+      # Check for files that would conflict in case-insensitive filesystems
+      - id: check-case-conflict
+      # Check for merge conflicts
+      - id: check-merge-conflict
+      # Check YAML files
+      - id: check-yaml
+        exclude: render.yaml  # Render config has custom YAML format
+      # Check TOML files
+      - id: check-toml
+      # Check JSON files
+      - id: check-json
+      # Ensure files end with newline
+      - id: end-of-file-fixer
+      # Remove trailing whitespace
+      - id: trailing-whitespace
+      # Detect private keys
+      - id: detect-private-key
+      # Check for debug statements
+      - id: debug-statements
+
+  # Python-specific checks
+  - repo: https://github.com/pre-commit/pygrep-hooks
+    rev: v1.10.0
+    hooks:
+      # Check for eval() usage
+      - id: python-check-blanket-noqa
+      # Check for blanket # type: ignore
+      - id: python-check-blanket-type-ignore
+      # Prevent deprecated unittest methods
+      - id: python-no-eval
+      - id: python-no-log-warn

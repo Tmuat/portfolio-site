@@ -1,0 +1,124 @@
+# Render.com deployment configuration for Flask Portfolio Template
+# Documentation: https://render.com/docs/yaml-spec
+#
+# TODO: Update the service name, domains, and environment variables below
+
+services:
+  # Web Service Configuration
+  - type: web
+    name: your-site-name  # TODO: Change this to your service name
+    runtime: python
+    plan: starter  # Free tier: starter, Paid tiers: standard, pro
+    region: frankfurt  # Choose: oregon, frankfurt, singapore, ohio, etc.
+    branch: main  # Deploy from main branch
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT --workers 2 --threads 2 --timeout 60 wsgi:app
+    healthCheckPath: /health
+
+    # Auto-deploy settings
+    autoDeploy: true  # Automatically deploy when you push to main branch
+
+    # Environment variables
+    envVars:
+      # Flask Configuration
+      - key: FLASK_ENV
+        value: production
+
+      - key: DEBUG
+        value: false
+
+      - key: SECRET_KEY
+        generateValue: true  # Render will generate a secure random value
+
+      # Email Configuration
+      # Default: Zoho EU SMTP (change if using different provider)
+      - key: MAIL_SERVER
+        value: smtp.zoho.eu  # Gmail: smtp.gmail.com, SendGrid: smtp.sendgrid.net
+
+      - key: MAIL_PORT
+        value: 587
+
+      - key: MAIL_USE_TLS
+        value: true
+
+      - key: MAIL_USE_SSL
+        value: false
+
+      - key: MAIL_USERNAME
+        sync: false  # TODO: Set manually in Render dashboard
+
+      - key: MAIL_PASSWORD
+        sync: false  # TODO: Set manually in Render dashboard (use App Password)
+
+      - key: MAIL_DEFAULT_SENDER
+        sync: false  # TODO: Set manually in Render dashboard
+
+      - key: MAIL_RECIPIENT
+        sync: false  # TODO: Set manually in Render dashboard
+
+      # reCAPTCHA Configuration (Optional)
+      - key: RECAPTCHA_ENABLED
+        value: false  # Set to 'true' when keys are configured
+
+      - key: RECAPTCHA_SITE_KEY
+        sync: false  # Set manually if using reCAPTCHA
+
+      - key: RECAPTCHA_SECRET_KEY
+        sync: false  # Set manually if using reCAPTCHA
+
+      # Rate Limiting
+      - key: RATE_LIMIT_MAX
+        value: 5  # Maximum submissions per time window
+
+      - key: RATE_LIMIT_WINDOW
+        value: 3600  # Time window in seconds (3600 = 1 hour)
+
+      # Site Information
+      - key: BASE_URL
+        value: https://yoursite.com  # TODO: Change to your production domain
+
+      - key: SITE_NAME
+        value: Your Site Name  # TODO: Change to your site name
+
+      - key: SITE_PHONE
+        sync: false  # TODO: Set manually in Render dashboard
+
+      - key: SITE_EMAIL
+        value: contact@yoursite.com  # TODO: Change to your contact email
+
+      - key: SITE_ADDRESS
+        value: Your Address, City, Country  # TODO: Change to your address
+
+      # Google Analytics (Optional)
+      - key: GA_TRACKING_ID
+        sync: false  # Set manually if using Google Analytics
+
+      # Python Version
+      - key: PYTHON_VERSION
+        value: 3.11.8
+
+    # Custom domains (configure after deployment)
+    # TODO: Uncomment and update with your domains
+    # domains:
+    #   - yoursite.com
+    #   - www.yoursite.com
+
+# Notes for deployment:
+# 1. Connect your GitHub repository to Render
+# 2. Create a new Web Service and point it to this render.yaml
+# 3. Set sensitive environment variables in Render dashboard:
+#    - MAIL_USERNAME (your email address)
+#    - MAIL_PASSWORD (App Password - NOT regular password)
+#    - MAIL_DEFAULT_SENDER (usually same as MAIL_USERNAME or no-reply address)
+#    - MAIL_RECIPIENT (where to receive contact form submissions)
+#    - SITE_PHONE (your contact phone number)
+#    - RECAPTCHA_SITE_KEY & RECAPTCHA_SECRET_KEY (if using reCAPTCHA)
+#    - GA_TRACKING_ID (if using Google Analytics)
+# 4. Configure custom domain in Render dashboard:
+#    - Add your domain (e.g., yoursite.com)
+#    - Update DNS A record to point to Render IP
+#    - Render will automatically provision SSL certificate
+# 5. Monitor deployment logs and health checks
+# 6. Test your site thoroughly after deployment
+#
+# For more information, see README.md

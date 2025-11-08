@@ -1,0 +1,27 @@
+# Production Dependencies for Flask Portfolio Template
+
+# Flask Framework
+Flask==3.0.3
+Werkzeug==3.0.3
+
+# Form Handling & CSRF Protection
+Flask-WTF==1.2.1
+WTForms==3.1.2
+
+# Email Sending
+Flask-Mail==0.9.1
+
+# Caching
+Flask-Caching==2.1.0
+
+# HTTP Requests
+requests==2.31.0
+
+# Environment Variable Management
+python-dotenv==1.0.1
+
+# Email Validation
+email-validator==2.1.1
+
+# WSGI HTTP Server for Production
+gunicorn==21.2.0

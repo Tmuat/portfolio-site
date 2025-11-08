@@ -1,0 +1,1 @@
+TODO: Generate favicon.ico - Use https://favicon.io or convert favicon.svg to .ico format

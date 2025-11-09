@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+/* Import theme-specific CSS files */
+@import "./theme-minimal.css";
+@import "./theme-modern.css";
+@import "./theme-tech.css";
+
 /*
  * Flask Portfolio Template - Custom Theme Colors
  *

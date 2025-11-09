@@ -4,7 +4,6 @@ Tests for app/content.py - Portfolio content configuration.
 Tests verify content structure and helper functions work correctly.
 """
 
-
 from app import content
 
 

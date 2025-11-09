@@ -9,7 +9,6 @@ Tests verify that:
 """
 
 
-
 class TestThemeSwitcherUI:
     """Test theme switcher UI elements in templates."""
 

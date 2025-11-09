@@ -1,0 +1,401 @@
+/**
+ * TECH THEME CSS
+ * Dark, terminal-inspired design with neon accents
+ * Font: JetBrains Mono (monospace) + Inter
+ * Colors: Cyan/purple neon on dark backgrounds
+ */
+
+/* ==============================================================================
+   TYPOGRAPHY
+   ============================================================================== */
+
+.theme-tech .mono {
+    font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+}
+
+.theme-tech code,
+.theme-tech pre {
+    font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+}
+
+/* ==============================================================================
+   NEON EFFECTS
+   ============================================================================== */
+
+.theme-tech .neon-text {
+    text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff, 0 0 30px #00ffff;
+    color: #00ffff;
+}
+
+.theme-tech .neon-text-purple {
+    text-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff, 0 0 30px #ff00ff;
+    color: #ff00ff;
+}
+
+.theme-tech .neon-border {
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.5),
+                inset 0 0 10px rgba(0, 255, 255, 0.2);
+    border: 1px solid rgba(0, 255, 255, 0.5);
+}
+
+.theme-tech .neon-border-purple {
+    box-shadow: 0 0 10px rgba(255, 0, 255, 0.5),
+                inset 0 0 10px rgba(255, 0, 255, 0.2);
+    border: 1px solid rgba(255, 0, 255, 0.5);
+}
+
+/* ==============================================================================
+   GLASS MORPHISM
+   ============================================================================== */
+
+.theme-tech .glass {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.theme-tech .glass-dark {
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 255, 255, 0.2);
+}
+
+/* ==============================================================================
+   GRID BACKGROUND
+   ============================================================================== */
+
+.theme-tech .grid-bg {
+    background-image:
+        linear-gradient(rgba(0, 255, 255, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 255, 0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+}
+
+.theme-tech .grid-bg-dense {
+    background-image:
+        linear-gradient(rgba(0, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+/* ==============================================================================
+   ANIMATIONS
+   ============================================================================== */
+
+@keyframes typing {
+    from { width: 0 }
+    to { width: 100% }
+}
+
+@keyframes blink {
+    from, to { border-color: transparent }
+    50% { border-color: #00ffff }
+}
+
+@keyframes glitch-1 {
+    0% { transform: translate(0) }
+    20% { transform: translate(-2px, 2px) }
+    40% { transform: translate(-2px, -2px) }
+    60% { transform: translate(2px, 2px) }
+    80% { transform: translate(2px, -2px) }
+    100% { transform: translate(0) }
+}
+
+@keyframes glitch-2 {
+    0% { transform: translate(0) }
+    20% { transform: translate(2px, -2px) }
+    40% { transform: translate(2px, 2px) }
+    60% { transform: translate(-2px, -2px) }
+    80% { transform: translate(-2px, 2px) }
+    100% { transform: translate(0) }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes neonPulse {
+    0%, 100% {
+        text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff, 0 0 30px #00ffff;
+    }
+    50% {
+        text-shadow: 0 0 20px #00ffff, 0 0 30px #00ffff, 0 0 40px #00ffff, 0 0 50px #00ffff;
+    }
+}
+
+/* ==============================================================================
+   ANIMATION CLASSES
+   ============================================================================== */
+
+.theme-tech .typing-effect {
+    overflow: hidden;
+    border-right: 2px solid #00ffff;
+    white-space: nowrap;
+    animation: typing 3s steps(40, end), blink 0.75s step-end infinite;
+}
+
+.theme-tech .neon-pulse {
+    animation: neonPulse 2s ease-in-out infinite;
+}
+
+.theme-tech .code-line {
+    opacity: 0;
+    animation: fadeInUp 0.5s forwards;
+}
+
+.theme-tech .code-line:nth-child(1) { animation-delay: 0.1s; }
+.theme-tech .code-line:nth-child(2) { animation-delay: 0.2s; }
+.theme-tech .code-line:nth-child(3) { animation-delay: 0.3s; }
+.theme-tech .code-line:nth-child(4) { animation-delay: 0.4s; }
+.theme-tech .code-line:nth-child(5) { animation-delay: 0.5s; }
+.theme-tech .code-line:nth-child(6) { animation-delay: 0.6s; }
+
+.theme-tech .delay-1 { animation-delay: 0.2s; }
+.theme-tech .delay-2 { animation-delay: 0.4s; }
+.theme-tech .delay-3 { animation-delay: 0.6s; }
+.theme-tech .delay-4 { animation-delay: 0.8s; }
+
+/* ==============================================================================
+   GLITCH EFFECT
+   ============================================================================== */
+
+.theme-tech .glitch {
+    position: relative;
+}
+
+.theme-tech .glitch:hover::before,
+.theme-tech .glitch:hover::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.theme-tech .glitch:hover::before {
+    animation: glitch-1 0.3s infinite;
+    color: #00ffff;
+    z-index: -1;
+}
+
+.theme-tech .glitch:hover::after {
+    animation: glitch-2 0.3s infinite;
+    color: #ff00ff;
+    z-index: -2;
+}
+
+/* ==============================================================================
+   HOVER EFFECTS
+   ============================================================================== */
+
+.theme-tech .hover-glow {
+    transition: all 0.3s ease;
+}
+
+.theme-tech .hover-glow:hover {
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+    border-color: #00ffff;
+}
+
+.theme-tech .hover-glow-purple:hover {
+    box-shadow: 0 0 20px rgba(255, 0, 255, 0.5);
+    border-color: #ff00ff;
+}
+
+.theme-tech .hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.theme-tech .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(0, 255, 255, 0.3);
+}
+
+/* ==============================================================================
+   TERMINAL WINDOW
+   ============================================================================== */
+
+.theme-tech .terminal-window {
+    @apply rounded-lg overflow-hidden;
+    background: #1a1a1a;
+    border: 1px solid rgba(0, 255, 255, 0.3);
+}
+
+.theme-tech .terminal-header {
+    @apply flex items-center gap-2 px-4 py-2 bg-gray-900 border-b border-cyan-500/30;
+}
+
+.theme-tech .terminal-dot {
+    @apply w-3 h-3 rounded-full;
+}
+
+.theme-tech .terminal-dot-red {
+    @apply bg-red-500;
+}
+
+.theme-tech .terminal-dot-yellow {
+    @apply bg-yellow-500;
+}
+
+.theme-tech .terminal-dot-green {
+    @apply bg-green-500;
+}
+
+.theme-tech .terminal-body {
+    @apply p-6 font-mono text-sm;
+}
+
+.theme-tech .terminal-prompt {
+    @apply text-cyan-400;
+}
+
+.theme-tech .terminal-output {
+    @apply text-gray-300;
+}
+
+/* ==============================================================================
+   SECTION STYLES
+   ============================================================================== */
+
+.theme-tech .section-header {
+    @apply mb-16 text-center;
+}
+
+.theme-tech .section-title {
+    @apply text-5xl font-bold text-cyan-400 mb-4;
+    font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+}
+
+.theme-tech .section-subtitle {
+    @apply text-xl text-gray-400;
+}
+
+/* ==============================================================================
+   CARD STYLES
+   ============================================================================== */
+
+.theme-tech .card {
+    @apply rounded-lg p-6 h-full;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(0, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+}
+
+.theme-tech .card-terminal {
+    @apply rounded-lg overflow-hidden h-full;
+    background: #1a1a1a;
+    border: 1px solid rgba(0, 255, 255, 0.3);
+}
+
+/* ==============================================================================
+   BUTTON STYLES
+   ============================================================================== */
+
+.theme-tech .btn-primary {
+    @apply px-6 py-3 rounded font-bold transition-all duration-300;
+    font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+    background: rgba(0, 255, 255, 0.1);
+    border: 2px solid #00ffff;
+    color: #00ffff;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+}
+
+.theme-tech .btn-primary:hover {
+    background: rgba(0, 255, 255, 0.2);
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+}
+
+.theme-tech .btn-secondary {
+    @apply px-6 py-3 rounded font-bold transition-all duration-300;
+    font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+    background: rgba(255, 0, 255, 0.1);
+    border: 2px solid #ff00ff;
+    color: #ff00ff;
+    box-shadow: 0 0 10px rgba(255, 0, 255, 0.3);
+}
+
+.theme-tech .btn-secondary:hover {
+    background: rgba(255, 0, 255, 0.2);
+    box-shadow: 0 0 20px rgba(255, 0, 255, 0.5);
+}
+
+/* ==============================================================================
+   HERO SECTION
+   ============================================================================== */
+
+.theme-tech .hero-container {
+    @apply min-h-screen flex items-center justify-center px-4 py-20;
+}
+
+/* ==============================================================================
+   TECH STACK / SKILL TAGS
+   ============================================================================== */
+
+.theme-tech .skill-tag {
+    @apply inline-block px-4 py-2 rounded border text-sm font-mono m-1
+           transition-all duration-300;
+    background: rgba(0, 255, 255, 0.05);
+    border-color: rgba(0, 255, 255, 0.3);
+    color: #00ffff;
+}
+
+.theme-tech .skill-tag:hover {
+    background: rgba(0, 255, 255, 0.1);
+    border-color: #00ffff;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+}
+
+/* ==============================================================================
+   CODE BLOCK
+   ============================================================================== */
+
+.theme-tech .code-block {
+    @apply rounded-lg p-4 text-sm overflow-x-auto;
+    font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+    background: #0d0d0d;
+    border: 1px solid rgba(0, 255, 255, 0.2);
+}
+
+.theme-tech .code-comment {
+    @apply text-gray-500;
+}
+
+.theme-tech .code-keyword {
+    @apply text-purple-400;
+}
+
+.theme-tech .code-string {
+    @apply text-green-400;
+}
+
+.theme-tech .code-function {
+    @apply text-cyan-400;
+}
+
+/* ==============================================================================
+   UTILITY CLASSES
+   ============================================================================== */
+
+html.theme-tech {
+    scroll-behavior: smooth;
+}
+
+.theme-tech .container-narrow {
+    @apply max-w-4xl mx-auto;
+}
+
+.theme-tech .container-medium {
+    @apply max-w-6xl mx-auto;
+}
+
+.theme-tech .container-wide {
+    @apply max-w-7xl mx-auto;
+}

@@ -12,8 +12,8 @@ To customize: Replace placeholder values with your actual information.
 # ==============================================================================
 
 PERSONAL_INFO = {
-    "name": "Your Name",  # TODO: Replace with your full name
-    "title": "Full-Stack Developer",
+    "name": "Tom Muat",
+    "title": "Muat Digital",
     "tagline": "Building elegant solutions with modern web technologies",
     "bio": """I'm a full-stack developer passionate about creating robust,
     scalable web applications. With expertise in Python, JavaScript, and modern
@@ -27,8 +27,8 @@ PERSONAL_INFO = {
 
 # Social links - add/remove as needed
 SOCIAL_LINKS = {
-    "github": "https://github.com/yourusername",  # TODO: Update
-    "linkedin": "https://linkedin.com/in/yourprofile",  # TODO: Update
+    "github": "",  # Hidden
+    "linkedin": "",  # Hidden
     "twitter": "",  # Optional: Leave empty to hide
     "portfolio": "",  # Optional: Link to another portfolio/site
     "resume": "",  # Optional: Link to PDF resume

@@ -101,6 +101,21 @@
     @apply min-h-screen flex items-center justify-center px-4 py-20;
 }
 
+/* Center align hero content for minimal theme */
+.theme-minimal #hero .grid {
+    @apply text-center;
+}
+
+.theme-minimal #hero .flex {
+    @apply justify-center;
+}
+
+.theme-minimal #hero h1,
+.theme-minimal #hero h2,
+.theme-minimal #hero p {
+    @apply mx-auto;
+}
+
 /* ==============================================================================
    TECH STACK / SKILL PILLS
    ============================================================================== */

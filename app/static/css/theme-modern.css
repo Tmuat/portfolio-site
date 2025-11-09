@@ -195,6 +195,11 @@
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
 }
 
+/* Left align hero content for modern theme */
+.theme-modern #hero .grid {
+    @apply text-left;
+}
+
 .theme-modern .hero-blur {
     @apply absolute inset-0 overflow-hidden;
 }

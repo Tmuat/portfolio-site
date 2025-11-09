@@ -14,7 +14,7 @@ To customize: Replace placeholder values with your actual information.
 PERSONAL_INFO = {
     "name": "Tom Muat",
     "title": "Muat Digital",
-    "tagline": "Building elegant solutions with modern web technologies",
+    "tagline": "High-impact websites for small businesses. Without the big agency price tag.",
     "bio": """I'm a full-stack developer passionate about creating robust,
     scalable web applications. With expertise in Python, JavaScript, and modern
     frameworks, I turn complex problems into elegant solutions.""",

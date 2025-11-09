@@ -102,18 +102,8 @@
 }
 
 /* Center align hero content for minimal theme */
-.theme-minimal #hero .grid {
+.theme-minimal #hero {
     @apply text-center;
-}
-
-.theme-minimal #hero .flex {
-    @apply justify-center;
-}
-
-.theme-minimal #hero h1,
-.theme-minimal #hero h2,
-.theme-minimal #hero p {
-    @apply mx-auto;
 }
 
 /* ==============================================================================

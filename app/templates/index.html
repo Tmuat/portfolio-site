@@ -10,21 +10,18 @@
    ========================================================================= #}
 <section id="hero" class="hero-container">
     <div class="container-medium px-4">
-        <div class="max-w-4xl mx-auto">
+        <div class="max-w-4xl mx-auto text-center">
             {# Hero Text #}
             <div class="fade-in delay-1">
                 <h1 class="text-5xl md:text-6xl font-bold mb-6">
-                    Hi, I'm <span class="gradient-text">{{ personal_info.name }}</span>
+                    <span class="gradient-text">{{ personal_info.title }}</span>
                 </h1>
-                <h2 class="text-2xl md:text-3xl mb-6 text-gray-700 dark:text-gray-300">
-                    {{ personal_info.title }}
-                </h2>
                 <p class="text-xl mb-8 text-gray-600 dark:text-gray-400">
                     {{ personal_info.tagline }}
                 </p>
 
                 {# CTA Buttons #}
-                <div class="flex flex-wrap gap-4">
+                <div class="flex flex-wrap gap-4 justify-center">
                     {{ macros.cta_button(
                         cta_buttons.primary.text,
                         cta_buttons.primary.action,

@@ -15,9 +15,8 @@ PERSONAL_INFO = {
     "name": "Tom Muat",
     "title": "Muat Digital",
     "tagline": "High-impact websites for small businesses. Without the big agency price tag.",
-    "bio": """I'm a full-stack developer passionate about creating robust,
-    scalable web applications. With expertise in Python, JavaScript, and modern
-    frameworks, I turn complex problems into elegant solutions.""",
+    "bio": "I help small businesses establish a powerful online presence without breaking the bank.",
+    "bio_extended": "With a focus on modern technologies like Tailwind CSS and HTMX, I build websites that are fast, beautiful, and effective at growing your business.",
     "location": "Your Location",  # Optional: "London, UK" or empty string
     "email": "your.email@example.com",  # TODO: Replace with your email
     "availability": "Available for freelance projects",  # Optional status message
@@ -155,7 +154,7 @@ CTA_BUTTONS = {
 
 SECTIONS = {
     "about": {
-        "heading": "About Me",
+        "heading": "Designer & Developer",
         "subheading": "Full-stack developer with a passion for clean code",
         "description": "",  # Optional additional description
     },

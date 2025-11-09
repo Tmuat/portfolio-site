@@ -4,7 +4,6 @@ Tests for app/content.py - Portfolio content configuration.
 Tests verify content structure and helper functions work correctly.
 """
 
-import pytest
 
 from app import content
 
@@ -50,13 +49,13 @@ class TestSkills:
 
     def test_each_category_has_skills_list(self):
         """Each category should contain a list of skills."""
-        for category, skills in content.SKILLS.items():
+        for _category, skills in content.SKILLS.items():
             assert isinstance(skills, list)
             assert len(skills) > 0
 
     def test_each_skill_has_name_and_icon(self):
         """Each skill should have 'name' and 'icon' fields."""
-        for category, skills in content.SKILLS.items():
+        for _category, skills in content.SKILLS.items():
             for skill in skills:
                 assert "name" in skill
                 assert "icon" in skill
@@ -125,7 +124,7 @@ class TestSections:
 
     def test_each_section_has_heading(self):
         """Each section should have a heading."""
-        for section_name, section_data in content.SECTIONS.items():
+        for _section_name, section_data in content.SECTIONS.items():
             assert "heading" in section_data
             assert isinstance(section_data["heading"], str)
             assert len(section_data["heading"]) > 0
@@ -141,7 +140,7 @@ class TestCTAButtons:
 
     def test_each_cta_has_required_fields(self):
         """Each CTA should have text, action, and icon."""
-        for button_type, button_data in content.CTA_BUTTONS.items():
+        for _button_type, button_data in content.CTA_BUTTONS.items():
             assert "text" in button_data
             assert "action" in button_data
             assert "icon" in button_data

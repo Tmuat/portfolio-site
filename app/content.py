@@ -192,7 +192,7 @@ def get_featured_projects():
 def get_all_skills_flat():
     """Return all skills as a flat list (useful for some themes)."""
     all_skills = []
-    for category, skills in SKILLS.items():
+    for _category, skills in SKILLS.items():
         all_skills.extend(skills)
     return all_skills
 

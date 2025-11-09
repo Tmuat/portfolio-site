@@ -10,7 +10,7 @@
    ========================================================================= #}
 <section id="hero" class="hero-container">
     <div class="container-medium px-4">
-        <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div class="max-w-4xl mx-auto">
             {# Hero Text #}
             <div class="fade-in delay-1">
                 <h1 class="text-5xl md:text-6xl font-bold mb-6">
@@ -45,18 +45,6 @@
                     {{ macros.social_links(social_links) }}
                 </div>
                 {% endif %}
-            </div>
-
-            {# Hero Image/Avatar #}
-            <div class="fade-in delay-2 flex justify-center">
-                <div class="relative">
-                    <div class="w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-blue-600 dark:border-cyan-400 neon-border">
-                        <img src="{{ url_for('static', filename='images/' + personal_info.avatar_image) }}"
-                             alt="{{ personal_info.name }}"
-                             class="w-full h-full object-cover"
-                             onerror="this.src='https://via.placeholder.com/400x400?text=Add+Your+Photo'">
-                    </div>
-                </div>
             </div>
         </div>
     </div>

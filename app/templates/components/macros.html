@@ -1,0 +1,177 @@
+{# ===========================================================================
+   REUSABLE JINJA2 MACROS FOR PORTFOLIO SECTIONS
+   =========================================================================== #}
+
+{# ---------------------------------------------------------------------------
+   SECTION HEADER
+   Usage: {{ section_header("Title", "Subtitle") }}
+   --------------------------------------------------------------------------- #}
+{% macro section_header(title, subtitle="") %}
+<div class="section-header">
+    <h2 class="section-title">{{ title }}</h2>
+    {% if subtitle %}
+    <p class="section-subtitle">{{ subtitle }}</p>
+    {% endif %}
+</div>
+{% endmacro %}
+
+{# ---------------------------------------------------------------------------
+   SKILL PILL (Minimal Theme)
+   Usage: {{ skill_pill("Python", "fab fa-python") }}
+   --------------------------------------------------------------------------- #}
+{% macro skill_pill(name, icon="") %}
+<span class="skill-pill">
+    {% if icon %}<i class="{{ icon }} mr-1"></i>{% endif %}
+    {{ name }}
+</span>
+{% endmacro %}
+
+{# ---------------------------------------------------------------------------
+   SKILL CARD (Modern Theme)
+   Usage: {{ skill_card("Python", "fab fa-python") }}
+   --------------------------------------------------------------------------- #}
+{% macro skill_card(name, icon="") %}
+<div class="skill-card">
+    {% if icon %}<i class="{{ icon }} text-4xl mb-3"></i>{% endif %}
+    <p class="font-semibold">{{ name }}</p>
+</div>
+{% endmacro %}
+
+{# ---------------------------------------------------------------------------
+   SKILL TAG (Tech Theme)
+   Usage: {{ skill_tag("Python", "fab fa-python") }}
+   --------------------------------------------------------------------------- #}
+{% macro skill_tag(name, icon="") %}
+<span class="skill-tag">
+    {% if icon %}<i class="{{ icon }} mr-2"></i>{% endif %}
+    <span class="mono">{{ name }}</span>
+</span>
+{% endmacro %}
+
+{# ---------------------------------------------------------------------------
+   PROJECT CARD
+   Usage: {{ project_card(project_data) }}
+   --------------------------------------------------------------------------- #}
+{% macro project_card(project) %}
+<div class="card card-hover hover-lift">
+    {% if project.image %}
+    <div class="mb-4 rounded-lg overflow-hidden bg-gray-200 h-48">
+        <img src="{{ url_for('static', filename='images/' + project.image) }}"
+             alt="{{ project.title }}"
+             class="w-full h-full object-cover"
+             loading="lazy">
+    </div>
+    {% endif %}
+
+    <h3 class="text-2xl font-bold mb-3">{{ project.title }}</h3>
+    <p class="text-gray-600 dark:text-gray-400 mb-4">{{ project.description }}</p>
+
+    {# Tech stack pills #}
+    <div class="flex flex-wrap gap-2 mb-4">
+        {% for tech in project.tech_stack %}
+        <span class="bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 px-3 py-1 rounded-full text-xs font-medium">
+            {{ tech }}
+        </span>
+        {% endfor %}
+    </div>
+
+    {# Project links #}
+    <div class="flex gap-3">
+        {% if project.live_url %}
+        <a href="{{ project.live_url }}"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="inline-flex items-center text-blue-600 hover:text-blue-700 font-medium">
+            <i class="fas fa-external-link-alt mr-2"></i>
+            Live Demo
+        </a>
+        {% endif %}
+
+        {% if project.github_url %}
+        <a href="{{ project.github_url }}"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="inline-flex items-center text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white font-medium">
+            <i class="fab fa-github mr-2"></i>
+            Code
+        </a>
+        {% endif %}
+    </div>
+</div>
+{% endmacro %}
+
+{# ---------------------------------------------------------------------------
+   CTA BUTTON
+   Usage: {{ cta_button("View Projects", "#projects", "primary") }}
+   --------------------------------------------------------------------------- #}
+{% macro cta_button(text, href, style="primary", icon="") %}
+<a href="{{ href }}" class="btn-{{ style }}">
+    {% if icon %}<i class="{{ icon }} mr-2"></i>{% endif %}
+    {{ text }}
+</a>
+{% endmacro %}
+
+{# ---------------------------------------------------------------------------
+   SOCIAL LINKS
+   Usage: {{ social_links(links_dict) }}
+   --------------------------------------------------------------------------- #}
+{% macro social_links(links) %}
+<div class="flex gap-4 justify-center">
+    {% if links.github %}
+    <a href="{{ links.github }}"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="text-2xl hover:text-blue-600 transition-colors"
+       aria-label="GitHub">
+        <i class="fab fa-github"></i>
+    </a>
+    {% endif %}
+
+    {% if links.linkedin %}
+    <a href="{{ links.linkedin }}"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="text-2xl hover:text-blue-600 transition-colors"
+       aria-label="LinkedIn">
+        <i class="fab fa-linkedin"></i>
+    </a>
+    {% endif %}
+
+    {% if links.twitter %}
+    <a href="{{ links.twitter }}"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="text-2xl hover:text-blue-600 transition-colors"
+       aria-label="Twitter">
+        <i class="fab fa-twitter"></i>
+    </a>
+    {% endif %}
+
+    {% if links.portfolio %}
+    <a href="{{ links.portfolio }}"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="text-2xl hover:text-blue-600 transition-colors"
+       aria-label="Portfolio">
+        <i class="fas fa-globe"></i>
+    </a>
+    {% endif %}
+</div>
+{% endmacro %}
+
+{# ---------------------------------------------------------------------------
+   TERMINAL WINDOW (Tech Theme)
+   Usage: {{ terminal_window("content here") }}
+   --------------------------------------------------------------------------- #}
+{% macro terminal_window(content) %}
+<div class="terminal-window">
+    <div class="terminal-header">
+        <span class="terminal-dot terminal-dot-red"></span>
+        <span class="terminal-dot terminal-dot-yellow"></span>
+        <span class="terminal-dot terminal-dot-green"></span>
+    </div>
+    <div class="terminal-body">
+        {{ content }}
+    </div>
+</div>
+{% endmacro %}

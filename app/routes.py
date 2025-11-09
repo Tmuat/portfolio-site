@@ -9,13 +9,48 @@ import random
 import requests
 from flask import Blueprint, current_app, flash, redirect, render_template, request, url_for
 
-from app import check_rate_limit
+from app import check_rate_limit, content
 from app.email import send_contact_email
 from app.forms import ContactForm
 from app.reviews import get_cached_reviews
 
 # Create blueprint
 bp = Blueprint("main", __name__)
+
+
+def get_portfolio_context(form, recaptcha_enabled=False, recaptcha_site_key=""):
+    """
+    Get common template context for portfolio pages.
+
+    Returns a dictionary with portfolio content data and form/review data.
+
+    Args:
+        form: ContactForm instance
+        recaptcha_enabled: Whether reCAPTCHA is enabled
+        recaptcha_site_key: reCAPTCHA site key
+
+    Returns:
+        Dictionary with template context variables
+    """
+    reviews_data = get_cached_reviews()
+
+    return {
+        "form": form,
+        # Portfolio content
+        "personal_info": content.PERSONAL_INFO,
+        "skills": content.SKILLS,
+        "projects": content.get_featured_projects(),
+        "sections": content.SECTIONS,
+        "cta_buttons": content.CTA_BUTTONS,
+        "social_links": content.get_social_links_active(),
+        # Reviews
+        "reviews": get_filtered_random_reviews(reviews_data),
+        "average_rating": reviews_data.get("rating", 0),
+        "review_count": reviews_data.get("user_ratings_total", 0),
+        # reCAPTCHA
+        "recaptcha_enabled": recaptcha_enabled,
+        "recaptcha_site_key": recaptcha_site_key,
+    }
 
 
 def get_filtered_random_reviews(reviews_data: dict, count: int = 3) -> list:
@@ -151,17 +186,13 @@ def index() -> str:
                 current_app.logger.warning(
                     f"AI_RECAPTCHA_MISSING: reCAPTCHA token not provided | client_ip={client_ip}"
                 )
-                # Fetch reviews data for template
-                reviews_data = get_cached_reviews()
-                return render_template(
-                    "index.html",
+                # Render with portfolio content
+                context = get_portfolio_context(
                     form=form,
-                    reviews=get_filtered_random_reviews(reviews_data),
-                    average_rating=reviews_data.get("rating", 0),
-                    review_count=reviews_data.get("user_ratings_total", 0),
                     recaptcha_enabled=current_app.config.get("RECAPTCHA_ENABLED"),
                     recaptcha_site_key=current_app.config.get("RECAPTCHA_SITE_KEY"),
                 )
+                return render_template("index.html", **context)
 
             success, score, action = verify_recaptcha(recaptcha_token, client_ip)
 
@@ -186,17 +217,13 @@ def index() -> str:
                     f"| action={action} "
                     f"| expected_action={expected_action}"
                 )
-                # Fetch reviews data for template
-                reviews_data = get_cached_reviews()
-                return render_template(
-                    "index.html",
+                # Render with portfolio content
+                context = get_portfolio_context(
                     form=form,
-                    reviews=get_filtered_random_reviews(reviews_data),
-                    average_rating=reviews_data.get("rating", 0),
-                    review_count=reviews_data.get("user_ratings_total", 0),
                     recaptcha_enabled=current_app.config.get("RECAPTCHA_ENABLED"),
                     recaptcha_site_key=current_app.config.get("RECAPTCHA_SITE_KEY"),
                 )
+                return render_template("index.html", **context)
 
             current_app.logger.info(
                 f"AI_RECAPTCHA_SUCCESS: reCAPTCHA verification passed "
@@ -219,17 +246,13 @@ def index() -> str:
                 f"| client_ip={client_ip} "
                 f"| reason=rate_limit_exceeded"
             )
-            # Fetch reviews data for template
-            reviews_data = get_cached_reviews()
-            return render_template(
-                "index.html",
+            # Render with portfolio content
+            context = get_portfolio_context(
                 form=form,
-                reviews=get_filtered_random_reviews(reviews_data),
-                average_rating=reviews_data.get("rating", 0),
-                review_count=reviews_data.get("user_ratings_total", 0),
                 recaptcha_enabled=current_app.config.get("RECAPTCHA_ENABLED"),
                 recaptcha_site_key=current_app.config.get("RECAPTCHA_SITE_KEY"),
             )
+            return render_template("index.html", **context)
 
         # Prepare form data
         form_data = {
@@ -291,18 +314,13 @@ def index() -> str:
             f"| client_ip={request.remote_addr}"
         )
 
-    # Fetch reviews data
-    reviews_data = get_cached_reviews()
-
-    return render_template(
-        "index.html",
+    # Render homepage with portfolio content
+    context = get_portfolio_context(
         form=form,
-        reviews=get_filtered_random_reviews(reviews_data),
-        average_rating=reviews_data.get("rating", 0),
-        review_count=reviews_data.get("user_ratings_total", 0),
         recaptcha_enabled=current_app.config.get("RECAPTCHA_ENABLED"),
         recaptcha_site_key=current_app.config.get("RECAPTCHA_SITE_KEY"),
     )
+    return render_template("index.html", **context)
 
 
 @bp.route("/health")

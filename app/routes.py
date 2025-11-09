@@ -328,9 +328,7 @@ def robots_txt() -> tuple[str, int, dict[str, str]]:
 Allow: /
 
 Sitemap: {base_url}/sitemap.xml
-""".format(
-        base_url=current_app.config.get("BASE_URL")
-    )
+""".format(base_url=current_app.config.get("BASE_URL"))
 
     return robots_content, 200, {"Content-Type": "text/plain; charset=utf-8"}
 

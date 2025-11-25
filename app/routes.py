@@ -138,7 +138,8 @@ def verify_recaptcha(token: str, remote_ip: str) -> tuple[bool, float, str]:
             exc_info=True,
         )
         # On API failure, allow submission (fail open to prevent blocking legitimate users)
-        return True, 0.5, ""
+        # Return "submit" action to bypass action validation
+        return True, 0.5, "submit"
 
     except Exception as e:
         current_app.logger.error(
@@ -149,7 +150,8 @@ def verify_recaptcha(token: str, remote_ip: str) -> tuple[bool, float, str]:
             exc_info=True,
         )
         # On unexpected error, allow submission (fail open)
-        return True, 0.5, ""
+        # Return "submit" action to bypass action validation
+        return True, 0.5, "submit"
 
 
 @bp.route("/", methods=["GET", "POST"])

@@ -149,6 +149,39 @@ class TestErrorHandlers:
         response = client.get("/nonexistent-page")
         assert b"Homepage" in response.data or b"Go to" in response.data
 
+    def test_403_error_handler(self, app, client: FlaskClient):
+        """Test 403 forbidden error page is displayed."""
+        from werkzeug.exceptions import Forbidden
+
+        @app.route("/test-forbidden")
+        def test_forbidden():
+            raise Forbidden("Test forbidden access")
+
+        response = client.get("/test-forbidden")
+        # 403 uses 404 template for security
+        assert response.status_code == 403
+        # Should render 404 template (security practice)
+        assert b"404" in response.data or b"Page Not Found" in response.data
+
+    def test_500_error_handler(self, app, client: FlaskClient):
+        """Test 500 internal server error page is displayed."""
+        # Temporarily disable testing and debug mode to allow error handler to catch exception
+        app.config["TESTING"] = False
+        app.config["DEBUG"] = False
+
+        @app.route("/test-error")
+        def test_error():
+            raise Exception("Test internal error")
+
+        try:
+            response = client.get("/test-error")
+            assert response.status_code == 500
+            assert b"500" in response.data or b"Error" in response.data
+        finally:
+            # Re-enable testing and debug mode
+            app.config["TESTING"] = True
+            app.config["DEBUG"] = True
+
 
 class TestTemplateContext:
     """Test template context variables."""
@@ -276,3 +309,129 @@ class TestHTMXFormSubmission:
         # Should have form fields
         assert b'name="first_name"' in response.data
         assert b'name="email"' in response.data
+
+
+class TestRecaptchaValidation:
+    """Test reCAPTCHA validation logic."""
+
+    def test_recaptcha_disabled_allows_submission(self, app, client: FlaskClient, valid_form_data, mock_mail):
+        """Test form works when reCAPTCHA is disabled."""
+        app.config["RECAPTCHA_ENABLED"] = False
+
+        response = client.post("/", data=valid_form_data, follow_redirects=True)
+        assert response.status_code == 200
+        assert b"Thank you for your enquiry" in response.data
+
+    def test_recaptcha_missing_token_rejected(self, app, client: FlaskClient, valid_form_data):
+        """Test submission fails when reCAPTCHA enabled but token missing."""
+        app.config["RECAPTCHA_ENABLED"] = True
+        app.config["RECAPTCHA_SITE_KEY"] = "test_site_key"
+        app.config["RECAPTCHA_SECRET_KEY"] = "test_secret_key"
+
+        # Submit without recaptcha_token
+        response = client.post("/", data=valid_form_data)
+        assert response.status_code == 200
+        assert b"Security verification failed" in response.data
+
+    def test_recaptcha_successful_verification(self, app, client: FlaskClient, valid_form_data, mock_mail, mocker):
+        """Test form submission succeeds with valid reCAPTCHA."""
+        app.config["RECAPTCHA_ENABLED"] = True
+        app.config["RECAPTCHA_SITE_KEY"] = "test_site_key"
+        app.config["RECAPTCHA_SECRET_KEY"] = "test_secret_key"
+
+        # Mock the requests.post call to Google's API
+        mock_response = mocker.Mock()
+        mock_response.json.return_value = {
+            "success": True,
+            "score": 0.9,
+            "action": "submit",
+        }
+        mocker.patch("app.routes.requests.post", return_value=mock_response)
+
+        # Add recaptcha token
+        valid_form_data["recaptcha_token"] = "test_token"
+
+        response = client.post("/", data=valid_form_data, follow_redirects=True)
+        assert response.status_code == 200
+        assert b"Thank you for your enquiry" in response.data
+
+    def test_recaptcha_low_score_rejected(self, app, client: FlaskClient, valid_form_data, mocker):
+        """Test submission fails when reCAPTCHA score is too low."""
+        app.config["RECAPTCHA_ENABLED"] = True
+        app.config["RECAPTCHA_SITE_KEY"] = "test_site_key"
+        app.config["RECAPTCHA_SECRET_KEY"] = "test_secret_key"
+
+        # Mock low score response
+        mock_response = mocker.Mock()
+        mock_response.json.return_value = {
+            "success": True,
+            "score": 0.3,  # Below 0.5 threshold
+            "action": "submit",
+        }
+        mocker.patch("app.routes.requests.post", return_value=mock_response)
+
+        valid_form_data["recaptcha_token"] = "test_token"
+
+        response = client.post("/", data=valid_form_data)
+        assert response.status_code == 200
+        assert b"Security verification failed" in response.data
+
+    def test_recaptcha_wrong_action_rejected(self, app, client: FlaskClient, valid_form_data, mocker):
+        """Test submission fails when reCAPTCHA action doesn't match."""
+        app.config["RECAPTCHA_ENABLED"] = True
+        app.config["RECAPTCHA_SITE_KEY"] = "test_site_key"
+        app.config["RECAPTCHA_SECRET_KEY"] = "test_secret_key"
+
+        # Mock response with wrong action
+        mock_response = mocker.Mock()
+        mock_response.json.return_value = {
+            "success": True,
+            "score": 0.9,
+            "action": "wrong_action",  # Should be "submit"
+        }
+        mocker.patch("app.routes.requests.post", return_value=mock_response)
+
+        valid_form_data["recaptcha_token"] = "test_token"
+
+        response = client.post("/", data=valid_form_data)
+        assert response.status_code == 200
+        assert b"Security verification failed" in response.data
+
+    def test_recaptcha_api_failure_fails_open(self, app, client: FlaskClient, valid_form_data, mock_mail, mocker):
+        """Test form submission succeeds when reCAPTCHA API fails (fail open)."""
+        app.config["RECAPTCHA_ENABLED"] = True
+        app.config["RECAPTCHA_SITE_KEY"] = "test_site_key"
+        app.config["RECAPTCHA_SECRET_KEY"] = "test_secret_key"
+
+        # Mock API failure
+        mocker.patch("app.routes.requests.post", side_effect=Exception("API Error"))
+
+        valid_form_data["recaptcha_token"] = "test_token"
+
+        response = client.post("/", data=valid_form_data, follow_redirects=True)
+        # Should succeed (fail open to not block legitimate users)
+        assert response.status_code == 200
+        assert b"Thank you for your enquiry" in response.data
+
+    def test_recaptcha_htmx_integration(self, app, client: FlaskClient, valid_form_data, mock_mail, mocker):
+        """Test reCAPTCHA works with HTMX requests."""
+        app.config["RECAPTCHA_ENABLED"] = True
+        app.config["RECAPTCHA_SITE_KEY"] = "test_site_key"
+        app.config["RECAPTCHA_SECRET_KEY"] = "test_secret_key"
+
+        # Mock successful verification
+        mock_response = mocker.Mock()
+        mock_response.json.return_value = {
+            "success": True,
+            "score": 0.9,
+            "action": "submit",
+        }
+        mocker.patch("app.routes.requests.post", return_value=mock_response)
+
+        valid_form_data["recaptcha_token"] = "test_token"
+
+        response = client.post("/", data=valid_form_data, headers={"HX-Request": "true"})
+        assert response.status_code == 200
+        # Should return partial template with success
+        assert b"<form" in response.data
+        assert b"<!DOCTYPE html>" not in response.data

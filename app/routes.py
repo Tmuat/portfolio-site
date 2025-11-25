@@ -38,6 +38,7 @@ def get_portfolio_context(form, recaptcha_enabled=False, recaptcha_site_key=""):
         "form": form,
         # Portfolio content
         "personal_info": content.PERSONAL_INFO,
+        "services": content.SERVICES,
         "skills": content.SKILLS,
         "projects": content.get_featured_projects(),
         "sections": content.SECTIONS,
@@ -158,11 +159,13 @@ def index() -> str:
 
     Displays the main homepage with contact form.
     Handles GET requests to display the form and POST requests to submit it.
+    Supports HTMX for AJAX form submission without page reload.
 
     Returns:
-        Rendered homepage template
+        Rendered homepage template or partial form HTML for HTMX requests
     """
     form = ContactForm()
+    is_htmx = request.headers.get('HX-Request') == 'true'
 
     if form.validate_on_submit():
         # Get client IP address for rate limiting
@@ -171,6 +174,7 @@ def index() -> str:
         current_app.logger.info(
             f"AI_FORM_SUBMIT_ATTEMPT: Contact form submission started "
             f"| client_ip={client_ip} "
+            f"| is_htmx={is_htmx} "
             f"| form_valid=True"
         )
 
@@ -186,13 +190,19 @@ def index() -> str:
                 current_app.logger.warning(
                     f"AI_RECAPTCHA_MISSING: reCAPTCHA token not provided | client_ip={client_ip}"
                 )
-                # Render with portfolio content
-                context = get_portfolio_context(
-                    form=form,
-                    recaptcha_enabled=current_app.config.get("RECAPTCHA_ENABLED"),
-                    recaptcha_site_key=current_app.config.get("RECAPTCHA_SITE_KEY"),
-                )
-                return render_template("index.html", **context)
+                # Return appropriate response based on request type
+                if is_htmx:
+                    return render_template("components/contact_form.html",
+                                         form=form,
+                                         recaptcha_enabled=current_app.config.get("RECAPTCHA_ENABLED"),
+                                         recaptcha_site_key=current_app.config.get("RECAPTCHA_SITE_KEY"))
+                else:
+                    context = get_portfolio_context(
+                        form=form,
+                        recaptcha_enabled=current_app.config.get("RECAPTCHA_ENABLED"),
+                        recaptcha_site_key=current_app.config.get("RECAPTCHA_SITE_KEY"),
+                    )
+                    return render_template("index.html", **context)
 
             success, score, action = verify_recaptcha(recaptcha_token, client_ip)
 
@@ -217,13 +227,19 @@ def index() -> str:
                     f"| action={action} "
                     f"| expected_action={expected_action}"
                 )
-                # Render with portfolio content
-                context = get_portfolio_context(
-                    form=form,
-                    recaptcha_enabled=current_app.config.get("RECAPTCHA_ENABLED"),
-                    recaptcha_site_key=current_app.config.get("RECAPTCHA_SITE_KEY"),
-                )
-                return render_template("index.html", **context)
+                # Return appropriate response based on request type
+                if is_htmx:
+                    return render_template("components/contact_form.html",
+                                         form=form,
+                                         recaptcha_enabled=current_app.config.get("RECAPTCHA_ENABLED"),
+                                         recaptcha_site_key=current_app.config.get("RECAPTCHA_SITE_KEY"))
+                else:
+                    context = get_portfolio_context(
+                        form=form,
+                        recaptcha_enabled=current_app.config.get("RECAPTCHA_ENABLED"),
+                        recaptcha_site_key=current_app.config.get("RECAPTCHA_SITE_KEY"),
+                    )
+                    return render_template("index.html", **context)
 
             current_app.logger.info(
                 f"AI_RECAPTCHA_SUCCESS: reCAPTCHA verification passed "
@@ -246,13 +262,19 @@ def index() -> str:
                 f"| client_ip={client_ip} "
                 f"| reason=rate_limit_exceeded"
             )
-            # Render with portfolio content
-            context = get_portfolio_context(
-                form=form,
-                recaptcha_enabled=current_app.config.get("RECAPTCHA_ENABLED"),
-                recaptcha_site_key=current_app.config.get("RECAPTCHA_SITE_KEY"),
-            )
-            return render_template("index.html", **context)
+            # Return appropriate response based on request type
+            if is_htmx:
+                return render_template("components/contact_form.html",
+                                     form=form,
+                                     recaptcha_enabled=current_app.config.get("RECAPTCHA_ENABLED"),
+                                     recaptcha_site_key=current_app.config.get("RECAPTCHA_SITE_KEY"))
+            else:
+                context = get_portfolio_context(
+                    form=form,
+                    recaptcha_enabled=current_app.config.get("RECAPTCHA_ENABLED"),
+                    recaptcha_site_key=current_app.config.get("RECAPTCHA_SITE_KEY"),
+                )
+                return render_template("index.html", **context)
 
         # Prepare form data
         form_data = {
@@ -276,8 +298,17 @@ def index() -> str:
                 f"| client_ip={client_ip}"
             )
 
-            # Redirect to prevent form resubmission
-            return redirect(url_for("main.index"))
+            # Return appropriate response based on request type
+            if is_htmx:
+                # For HTMX, re-render form with success message (form will be cleared)
+                form = ContactForm(formdata=None)  # Create fresh form to clear data
+                return render_template("components/contact_form.html",
+                                     form=form,
+                                     recaptcha_enabled=current_app.config.get("RECAPTCHA_ENABLED"),
+                                     recaptcha_site_key=current_app.config.get("RECAPTCHA_SITE_KEY"))
+            else:
+                # For normal requests, redirect to prevent form resubmission
+                return redirect(url_for("main.index"))
 
         except ValueError as e:
             # Configuration error - add to form errors instead of flash
@@ -314,13 +345,21 @@ def index() -> str:
             f"| client_ip={request.remote_addr}"
         )
 
-    # Render homepage with portfolio content
-    context = get_portfolio_context(
-        form=form,
-        recaptcha_enabled=current_app.config.get("RECAPTCHA_ENABLED"),
-        recaptcha_site_key=current_app.config.get("RECAPTCHA_SITE_KEY"),
-    )
-    return render_template("index.html", **context)
+    # Return appropriate response based on request type
+    if is_htmx:
+        # Return partial HTML for HTMX
+        return render_template("components/contact_form.html",
+                             form=form,
+                             recaptcha_enabled=current_app.config.get("RECAPTCHA_ENABLED"),
+                             recaptcha_site_key=current_app.config.get("RECAPTCHA_SITE_KEY"))
+    else:
+        # Render full homepage with portfolio content
+        context = get_portfolio_context(
+            form=form,
+            recaptcha_enabled=current_app.config.get("RECAPTCHA_ENABLED"),
+            recaptcha_site_key=current_app.config.get("RECAPTCHA_SITE_KEY"),
+        )
+        return render_template("index.html", **context)
 
 
 @bp.route("/health")

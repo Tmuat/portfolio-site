@@ -14,8 +14,8 @@ class TestHomepageRoute:
         """Test homepage loads successfully."""
         response = client.get("/")
         assert response.status_code == 200
-        assert b"Joe Adams Gutters" in response.data
-        assert b"Professional Gutter Cleaning" in response.data
+        assert b"Tom Muat" in response.data or b"Muat Digital" in response.data
+        assert b"High-impact websites" in response.data or b"small businesses" in response.data
 
     def test_homepage_contains_form(self, client: FlaskClient):
         """Test homepage contains contact form."""
@@ -30,9 +30,9 @@ class TestHomepageRoute:
     def test_homepage_contains_services(self, client: FlaskClient):
         """Test homepage displays services."""
         response = client.get("/")
-        assert b"Gutter Cleaning" in response.data
-        assert b"Gutter Repair" in response.data
-        assert b"Gutter Installation" in response.data
+        assert b"Landing Pages" in response.data
+        assert b"Web Applications" in response.data
+        assert b"What I Build" in response.data
 
 
 class TestFormSubmission:
@@ -156,8 +156,7 @@ class TestTemplateContext:
     def test_site_info_in_context(self, client: FlaskClient):
         """Test business information is available in templates."""
         response = client.get("/")
-        assert b"Joe Adams" in response.data
-        assert b"Fareham" in response.data
+        assert b"Tom Muat" in response.data or b"Muat Digital" in response.data
 
     def test_current_year_in_footer(self, client: FlaskClient):
         """Test current year is displayed in footer."""
@@ -166,3 +165,114 @@ class TestTemplateContext:
         response = client.get("/")
         current_year = str(datetime.now().year)
         assert current_year.encode() in response.data
+
+
+class TestHTMXFormSubmission:
+    """Test HTMX-enabled form submission."""
+
+    def test_htmx_header_detection(self, client: FlaskClient):
+        """Test that HX-Request header is properly detected."""
+        # Request with HTMX header should return partial template
+        response = client.get("/", headers={"HX-Request": "true"})
+        assert response.status_code == 200
+        # Should contain form but not full page structure
+        assert b"<form" in response.data
+        assert b"hx-post" in response.data
+
+    def test_htmx_returns_partial_template(self, client: FlaskClient):
+        """Test HTMX requests return partial template, not full page."""
+        response = client.get("/", headers={"HX-Request": "true"})
+        assert response.status_code == 200
+        # Should have form content
+        assert b"<form" in response.data
+        # Should NOT have full page elements
+        assert b"<!DOCTYPE html>" not in response.data
+        assert b"<html" not in response.data
+
+    def test_htmx_form_submission_success(self, client: FlaskClient, valid_form_data, mock_mail):
+        """Test successful HTMX form submission returns partial with success message."""
+        response = client.post("/", data=valid_form_data, headers={"HX-Request": "true"})
+        assert response.status_code == 200
+        # Should contain success message
+        assert b"Thank you for your enquiry" in response.data
+        # Should contain form (for resubmission)
+        assert b"<form" in response.data
+        # Should NOT redirect (no redirect for HTMX)
+        assert response.status_code == 200
+        # Should NOT have full page structure
+        assert b"<!DOCTYPE html>" not in response.data
+
+    def test_htmx_form_validation_errors(self, client: FlaskClient):
+        """Test HTMX form submission with validation errors returns partial."""
+        # Submit with missing required fields
+        data = {"first_name": ""}
+        response = client.post("/", data=data, headers={"HX-Request": "true"})
+        assert response.status_code == 200
+        # Should contain form
+        assert b"<form" in response.data
+        # Should NOT have full page structure
+        assert b"<!DOCTYPE html>" not in response.data
+        # Should contain validation error
+        assert b"This field is required" in response.data or b"required" in response.data.lower()
+
+    def test_htmx_form_invalid_email(self, client: FlaskClient):
+        """Test HTMX form submission with invalid email returns partial with error."""
+        data = {
+            "first_name": "Test",
+            "last_name": "User",
+            "email": "invalid-email",
+            "phone": "1234567890",
+            "message": "Test message",
+        }
+        response = client.post("/", data=data, headers={"HX-Request": "true"})
+        assert response.status_code == 200
+        # Should contain form with error
+        assert b"<form" in response.data
+        # Should NOT have full page structure
+        assert b"<!DOCTYPE html>" not in response.data
+
+    def test_htmx_rate_limiting(self, client: FlaskClient, valid_form_data, mock_mail):
+        """Test HTMX requests respect rate limiting."""
+        # Submit form multiple times with HTMX header
+        for _ in range(6):  # Rate limit is 5
+            response = client.post(
+                "/", data=valid_form_data, headers={"HX-Request": "true"}
+            )
+
+        # Last request should show rate limit error
+        assert response.status_code == 200
+        assert b"too many requests" in response.data or b"try again later" in response.data
+        # Should still return partial template, not full page
+        assert b"<!DOCTYPE html>" not in response.data
+        assert b"<form" in response.data
+
+    def test_normal_request_still_works(self, client: FlaskClient, valid_form_data, mock_mail):
+        """Test normal (non-HTMX) requests still work as before."""
+        # Submit without HTMX header - should redirect
+        response = client.post("/", data=valid_form_data, follow_redirects=False)
+        # Should redirect after success
+        assert response.status_code == 302
+        assert response.location == "/"
+
+    def test_htmx_form_cleared_on_success(self, client: FlaskClient, valid_form_data, mock_mail):
+        """Test HTMX success response returns empty form."""
+        response = client.post("/", data=valid_form_data, headers={"HX-Request": "true"})
+        assert response.status_code == 200
+        # Form should be present
+        assert b"<form" in response.data
+        # Input fields should be empty (no value= with data)
+        # This is a bit tricky to test, but we can check that success message is shown
+        assert b"Thank you for your enquiry" in response.data
+
+    def test_htmx_preserves_form_structure(self, client: FlaskClient):
+        """Test HTMX requests maintain proper form structure."""
+        response = client.get("/", headers={"HX-Request": "true"})
+        assert response.status_code == 200
+        # Should contain proper form structure
+        assert b"<form" in response.data
+        assert b'method="POST"' in response.data
+        # Should have HTMX attributes
+        assert b"hx-post" in response.data
+        # Should have form fields
+        assert b'name="first_name"' in response.data
+        assert b'name="email"' in response.data

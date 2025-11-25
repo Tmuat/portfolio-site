@@ -25,3 +25,6 @@ email-validator==2.1.1
 
 # WSGI HTTP Server for Production
 gunicorn==21.2.0
+
+# Redis for Distributed Rate Limiting
+redis==5.0.1

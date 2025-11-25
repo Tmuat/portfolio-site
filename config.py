@@ -48,6 +48,17 @@ class Config:
     RATE_LIMIT_MAX: int = int(os.environ.get("RATE_LIMIT_MAX", "5"))
     RATE_LIMIT_WINDOW: int = int(os.environ.get("RATE_LIMIT_WINDOW", "3600"))  # 1 hour
 
+    # Redis Configuration (optional - for distributed rate limiting)
+    # NOTE: This Redis instance may be shared across multiple applications
+    # Use unique REDIS_KEY_PREFIX to avoid key collisions
+    REDIS_URL: str | None = os.environ.get("REDIS_URL")  # Format: redis://host:port/db
+    REDIS_RATE_LIMIT_ENABLED: bool = (
+        os.environ.get("REDIS_RATE_LIMIT_ENABLED", "False").lower() == "true"
+    )
+    REDIS_KEY_PREFIX: str = os.environ.get(
+        "REDIS_KEY_PREFIX", "portfolio"
+    )  # App identifier for shared Redis
+
     # Site Information
     # Replace these with your site/business details in .env
     BASE_URL: str = os.environ.get("BASE_URL", "http://localhost:8000")

@@ -73,6 +73,18 @@ services:
       - key: RATE_LIMIT_WINDOW
         value: 3600  # Time window in seconds (3600 = 1 hour)
 
+      # Redis Configuration (Optional - for distributed rate limiting)
+      # Required for production deployments with multiple workers (workers=2 in this config)
+      # If Redis is not configured, app will fall back to in-memory rate limiting
+      - key: REDIS_URL
+        sync: false  # Set manually - shared Redis instance URL
+
+      - key: REDIS_RATE_LIMIT_ENABLED
+        value: false  # Set to true when Redis is configured and ready
+
+      - key: REDIS_KEY_PREFIX
+        value: portfolio  # IMPORTANT: Unique prefix for shared Redis to avoid key collisions
+
       # Site Information
       - key: BASE_URL
         value: https://yoursite.com  # TODO: Change to your production domain

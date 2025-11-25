@@ -9,39 +9,123 @@
    HERO SECTION - Full-screen introduction with CTA buttons
    ========================================================================= #}
 <section id="hero" class="hero-container">
-    <div class="container-medium px-4">
-        <div class="max-w-4xl mx-auto text-center">
-            {# Hero Text #}
-            <div class="fade-in delay-1">
-                <h1 class="text-6xl md:text-7xl lg:text-8xl font-light mb-6">
-                    <span class="gradient-text">{{ personal_info.title }}</span>
-                </h1>
-                <p class="text-xl md:text-2xl mb-8 text-gray-600 dark:text-gray-400">
-                    {{ personal_info.tagline }}
-                </p>
+    {# Tech theme background effects #}
+    <div class="hero-grid-bg"></div>
+    <div class="hero-blur-cyan"></div>
+    <div class="hero-blur-purple"></div>
 
-                {# CTA Buttons #}
-                <div class="flex flex-wrap gap-4 justify-center">
-                    {{ macros.cta_button(
-                        cta_buttons.primary.text,
-                        cta_buttons.primary.action,
-                        "primary",
-                        cta_buttons.primary.icon
-                    ) }}
-                    {{ macros.cta_button(
-                        cta_buttons.secondary.text,
-                        cta_buttons.secondary.action,
-                        "secondary",
-                        cta_buttons.secondary.icon
-                    ) }}
-                </div>
+    {# Modern theme animated background shapes #}
+    <div class="modern-shape-1"></div>
+    <div class="modern-shape-2"></div>
+    <div class="modern-shape-3"></div>
 
-                {# Social Links #}
-                {% if social_links %}
-                <div class="mt-8">
-                    {{ macros.social_links(social_links) }}
+    {# Minimal/Tech theme centered layout #}
+    <div class="hero-centered-layout">
+        <div class="container-medium px-4 relative z-10">
+            <div class="max-w-6xl mx-auto text-center">
+                {# Hero Text #}
+                <div class="fade-in delay-1">
+                    <h1 class="text-6xl md:text-7xl lg:text-8xl font-light mb-6">
+                        <span class="gradient-text">{{ personal_info.title }}</span>
+                    </h1>
+
+                    {# Tech theme terminal window (hidden on other themes via CSS) #}
+                    <div class="tech-terminal">
+                        <div class="tech-terminal-header">
+                            <div class="tech-terminal-dot bg-red-500"></div>
+                            <div class="tech-terminal-dot bg-yellow-500"></div>
+                            <div class="tech-terminal-dot bg-green-500"></div>
+                        </div>
+                        <div class="font-mono text-sm text-left">
+                            <div class="code-line"><span class="text-purple-400">const</span> <span class="text-cyan-400">mission</span> = <span class="text-green-400">"High-impact websites"</span>;</div>
+                            <div class="code-line"><span class="text-purple-400">const</span> <span class="text-cyan-400">target</span> = <span class="text-green-400">"Small businesses"</span>;</div>
+                            <div class="code-line"><span class="text-purple-400">const</span> <span class="text-cyan-400">price</span> = <span class="text-green-400">"Affordable"</span>;</div>
+                            <div class="code-line"><span class="text-gray-500">// Building the future, one site at a time</span></div>
+                        </div>
+                    </div>
+
+                    {# Minimal theme tagline (hidden on tech/modern via CSS) #}
+                    <p class="hero-tagline text-xl md:text-2xl mb-8 text-gray-600 dark:text-white">
+                        {{ personal_info.tagline }}
+                    </p>
+
+                    {# CTA Buttons #}
+                    <div class="flex flex-wrap gap-4 justify-center">
+                        {{ macros.cta_button(
+                            cta_buttons.primary.text,
+                            cta_buttons.primary.action,
+                            "primary",
+                            cta_buttons.primary.icon
+                        ) }}
+                        {{ macros.cta_button(
+                            cta_buttons.secondary.text,
+                            cta_buttons.secondary.action,
+                            "secondary",
+                            cta_buttons.secondary.icon
+                        ) }}
+                    </div>
+
+                    {# Social Links #}
+                    {% if social_links %}
+                    <div class="mt-8">
+                        {{ macros.social_links(social_links) }}
+                    </div>
+                    {% endif %}
                 </div>
-                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    {# Modern theme split-screen layout (hidden on other themes via CSS) #}
+    <div class="modern-hero-split">
+        <div class="container mx-auto px-6 lg:px-12 relative z-10 h-full flex items-center justify-center">
+            <div class="max-w-5xl w-full">
+                {# Content centered #}
+                <div class="flex flex-col justify-center space-y-6 modern-content-left">
+                    {# Title - Split by words #}
+                    <h1 class="modern-hero-title">
+                        {% set words = personal_info.tagline.split(' ') %}
+                        {% for word in words[:4] %}
+                        <span class="modern-title-word">{{ word }}</span>
+                        {% endfor %}
+                    </h1>
+
+                    {# Muat Digital - Large text above underline #}
+                    <div class="modern-brand-text">
+                        Muat Digital
+                    </div>
+
+                    {# Animated underline #}
+                    <div class="modern-underline"></div>
+
+                    {# Subtitle #}
+                    <p class="modern-subtitle">
+                        Transforming ideas into powerful digital experiences that drive results and delight users.
+                    </p>
+
+                    {# CTA Buttons #}
+                    <div class="flex flex-wrap gap-4 modern-cta-group">
+                        {{ macros.cta_button(
+                            cta_buttons.primary.text,
+                            cta_buttons.primary.action,
+                            "primary",
+                            cta_buttons.primary.icon
+                        ) }}
+                        {{ macros.cta_button(
+                            cta_buttons.secondary.text,
+                            cta_buttons.secondary.action,
+                            "secondary",
+                            cta_buttons.secondary.icon
+                        ) }}
+                    </div>
+
+                    {# Social Links #}
+                    {% if social_links %}
+                    <div class="modern-social">
+                        {{ macros.social_links(social_links) }}
+                    </div>
+                    {% endif %}
+                </div>
             </div>
         </div>
     </div>
@@ -53,49 +137,40 @@
 <section id="about" class="py-32 px-6 bg-gray-50">
     <div class="max-w-3xl mx-auto text-center">
         <h2 class="text-5xl font-light mb-8">{{ sections.about.heading }}</h2>
-        <p class="text-xl text-gray-600 leading-relaxed font-light mb-6">
+        <p class="text-xl text-gray-600 dark:text-white leading-relaxed font-light mb-6">
             {{ personal_info.bio }}
         </p>
-        <p class="text-xl text-gray-600 leading-relaxed font-light">
+        <p class="text-xl text-gray-600 dark:text-white leading-relaxed font-light">
             {{ personal_info.bio_extended }}
         </p>
     </div>
 </section>
 
 {# =========================================================================
-   SKILLS SECTION - Tech stack and expertise
+   SERVICES SECTION - What I Build
    ========================================================================= #}
-<section id="skills" class="py-20">
-    <div class="container-wide px-4">
-        {{ macros.section_header(
-            sections.skills.heading,
-            sections.skills.subheading
-        ) }}
+<section id="services" class="py-32 px-6">
+    <div class="max-w-6xl mx-auto">
+        <h2 class="text-5xl font-light text-center mb-20">What I Build</h2>
 
-        {% for category, skill_list in skills.items() %}
-        <div class="mb-12 fade-in delay-{{ loop.index }}">
-            <h3 class="text-2xl font-bold mb-6 text-center text-gray-800 dark:text-gray-200">
-                {{ category }}
-            </h3>
-
-            {# Skill badges - styled differently per theme via CSS #}
-            <div class="flex flex-wrap justify-center gap-3">
-                {% for skill in skill_list %}
-                <span class="inline-block bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 hover:bg-blue-200 dark:hover:bg-blue-800">
-                    {% if skill.icon %}<i class="{{ skill.icon }} mr-2"></i>{% endif %}
-                    {{ skill.name }}
-                </span>
-                {% endfor %}
+        <div class="grid md:grid-cols-2 gap-12 max-w-4xl mx-auto">
+            {% for service in services %}
+            <div class="card hover-lift fade-in delay-{{ loop.index }}">
+                <div class="text-4xl mb-6">{{ service.emoji }}</div>
+                <h3 class="text-2xl font-medium mb-4">{{ service.title }}</h3>
+                <p class="text-gray-600 dark:text-white leading-relaxed font-light">
+                    {{ service.description }}
+                </p>
             </div>
+            {% endfor %}
         </div>
-        {% endfor %}
     </div>
 </section>
 
 {# =========================================================================
    PROJECTS SECTION - Portfolio showcase
    ========================================================================= #}
-<section id="projects" class="py-20 bg-gray-100 dark:bg-gray-800">
+<section id="projects" class="py-32 px-6 bg-gray-50">
     <div class="container-wide px-4">
         {{ macros.section_header(
             sections.projects.heading,
@@ -103,7 +178,7 @@
         ) }}
 
         {% if sections.projects.description %}
-        <p class="text-center text-gray-600 dark:text-gray-400 mb-12 max-w-2xl mx-auto">
+        <p class="text-center text-gray-600 dark:text-white mb-12 max-w-2xl mx-auto">
             {{ sections.projects.description }}
         </p>
         {% endif %}
@@ -131,7 +206,7 @@
    REVIEWS SECTION (Optional) - Client testimonials
    ========================================================================= #}
 {% if reviews and reviews|length > 0 %}
-<section id="reviews" class="py-20">
+<section id="reviews" class="py-32 px-6">
     <div class="container-wide px-4">
         {{ macros.section_header("What Clients Say", "Testimonials from people I've worked with") }}
 
@@ -146,17 +221,17 @@
                 </div>
 
                 {# Review Text #}
-                <p class="text-gray-700 dark:text-gray-300 mb-4 italic">
+                <p class="text-gray-700 dark:text-white mb-4 italic">
                     "{{ review.text }}"
                 </p>
 
                 {# Reviewer Name #}
-                <p class="font-bold text-gray-900 dark:text-gray-100">
+                <p class="font-bold text-gray-900 dark:text-white">
                     {{ review.author_name }}
                 </p>
 
                 {# Review Time #}
-                <p class="text-sm text-gray-500 dark:text-gray-400">
+                <p class="text-sm text-gray-500 dark:text-white">
                     {{ review.relative_time_description }}
                 </p>
             </div>
@@ -164,7 +239,7 @@
         </div>
 
         {% if average_rating and review_count %}
-        <div class="text-center mt-8 text-gray-600 dark:text-gray-400">
+        <div class="text-center mt-8 text-gray-600 dark:text-white">
             <i class="fas fa-star text-yellow-400"></i>
             {{ "%.1f"|format(average_rating) }} average from {{ review_count }} reviews
         </div>
@@ -176,7 +251,7 @@
 {# =========================================================================
    CONTACT SECTION - Contact form
    ========================================================================= #}
-<section id="contact" class="py-20 bg-gray-100 dark:bg-gray-800">
+<section id="contact" class="py-32 px-6 bg-gray-100 dark:bg-gray-800">
     <div class="container-medium px-4">
         {{ macros.section_header(
             sections.contact.heading,
@@ -184,95 +259,15 @@
         ) }}
 
         {% if sections.contact.description %}
-        <p class="text-center text-gray-600 dark:text-gray-400 mb-12 max-w-2xl mx-auto">
+        <p class="text-center text-gray-600 dark:text-white mb-12 max-w-2xl mx-auto">
             {{ sections.contact.description }}
         </p>
         {% endif %}
 
         <div class="max-w-2xl mx-auto">
-            {# Flash Messages #}
-            {% with messages = get_flashed_messages(with_categories=true) %}
-                {% if messages %}
-                    {% for category, message in messages %}
-                    <div class="mb-6 p-4 rounded-lg {% if category == 'error' %}bg-red-100 border border-red-400 text-red-700{% else %}bg-green-100 border border-green-400 text-green-700{% endif %}">
-                        {{ message }}
-                    </div>
-                    {% endfor %}
-                {% endif %}
-            {% endwith %}
-
-            {# Contact Form #}
-            <div class="card">
-                <form method="POST" action="{{ url_for('main.index') }}" class="space-y-6">
-                    {{ form.hidden_tag() }}
-
-                    {# Name Fields (Grid) #}
-                    <div class="grid md:grid-cols-2 gap-4">
-                        <div>
-                            {{ form.first_name.label(class="block text-sm font-bold mb-2 text-gray-700 dark:text-gray-300") }}
-                            {{ form.first_name(class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white") }}
-                            {% if form.first_name.errors %}
-                                {% for error in form.first_name.errors %}
-                                <p class="text-red-500 text-sm mt-1">{{ error }}</p>
-                                {% endfor %}
-                            {% endif %}
-                        </div>
-
-                        <div>
-                            {{ form.last_name.label(class="block text-sm font-bold mb-2 text-gray-700 dark:text-gray-300") }}
-                            {{ form.last_name(class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white") }}
-                            {% if form.last_name.errors %}
-                                {% for error in form.last_name.errors %}
-                                <p class="text-red-500 text-sm mt-1">{{ error }}</p>
-                                {% endfor %}
-                            {% endif %}
-                        </div>
-                    </div>
-
-                    {# Email #}
-                    <div>
-                        {{ form.email.label(class="block text-sm font-bold mb-2 text-gray-700 dark:text-gray-300") }}
-                        {{ form.email(class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white") }}
-                        {% if form.email.errors %}
-                            {% for error in form.email.errors %}
-                            <p class="text-red-500 text-sm mt-1">{{ error }}</p>
-                            {% endfor %}
-                        {% endif %}
-                    </div>
-
-                    {# Phone #}
-                    <div>
-                        {{ form.phone.label(class="block text-sm font-bold mb-2 text-gray-700 dark:text-gray-300") }}
-                        {{ form.phone(class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white") }}
-                        {% if form.phone.errors %}
-                            {% for error in form.phone.errors %}
-                            <p class="text-red-500 text-sm mt-1">{{ error }}</p>
-                            {% endfor %}
-                        {% endif %}
-                    </div>
-
-                    {# Message #}
-                    <div>
-                        {{ form.message.label(class="block text-sm font-bold mb-2 text-gray-700 dark:text-gray-300") }}
-                        {{ form.message(class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white") }}
-                        {% if form.message.errors %}
-                            {% for error in form.message.errors %}
-                            <p class="text-red-500 text-sm mt-1">{{ error }}</p>
-                            {% endfor %}
-                        {% endif %}
-                    </div>
-
-                    {# reCAPTCHA (if enabled) #}
-                    {% if recaptcha_enabled %}
-                    <input type="hidden" name="recaptcha_token" id="recaptcha_token">
-                    {% endif %}
-
-                    {# Submit Button #}
-                    <button type="submit" class="btn-primary w-full">
-                        <i class="fas fa-paper-plane mr-2"></i>
-                        Send Message
-                    </button>
-                </form>
+            {# HTMX-enabled contact form - replaced by partial for dynamic updates #}
+            <div id="contact-form-container">
+                {% include 'components/contact_form.html' %}
             </div>
         </div>
     </div>
@@ -284,14 +279,43 @@
 {% if recaptcha_enabled %}
 <script src="https://www.google.com/recaptcha/api.js?render={{ recaptcha_site_key }}"></script>
 <script>
-    document.querySelector('form').addEventListener('submit', function(e) {
-        e.preventDefault();
-        grecaptcha.ready(function() {
-            grecaptcha.execute('{{ recaptcha_site_key }}', {action: 'contact_form'}).then(function(token) {
-                document.getElementById('recaptcha_token').value = token;
-                e.target.submit();
+    // Handle reCAPTCHA for HTMX form submission
+    document.body.addEventListener('htmx:configRequest', function(evt) {
+        const form = evt.detail.elt;
+
+        // Only intercept contact form submissions
+        if (form.querySelector && form.querySelector('#recaptcha_token')) {
+            const tokenInput = form.querySelector('#recaptcha_token');
+
+            // If token already set, allow submission
+            if (tokenInput.value) {
+                return;
+            }
+
+            // Prevent submission until we get token
+            evt.preventDefault();
+
+            // Generate reCAPTCHA token with correct action name
+            grecaptcha.ready(function() {
+                grecaptcha.execute('{{ recaptcha_site_key }}', {action: 'submit'})
+                    .then(function(token) {
+                        tokenInput.value = token;
+                        // Trigger the request again with token
+                        htmx.trigger(form, 'submit');
+                    });
             });
-        });
+        }
+    });
+
+    // Clear token after submission completes
+    document.body.addEventListener('htmx:afterRequest', function(evt) {
+        const form = evt.detail.elt;
+        if (form.querySelector) {
+            const tokenInput = form.querySelector('#recaptcha_token');
+            if (tokenInput) {
+                tokenInput.value = '';
+            }
+        }
     });
 </script>
 {% endif %}

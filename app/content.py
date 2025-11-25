@@ -74,6 +74,34 @@ SKILLS = {
 
 
 # ==============================================================================
+# SERVICES / WHAT I BUILD
+# ==============================================================================
+
+SERVICES = [
+    {
+        "emoji": "🎨",
+        "title": "Landing Pages",
+        "description": "Beautiful, conversion-focused pages that turn visitors into customers.",
+    },
+    {
+        "emoji": "⚡",
+        "title": "Web Applications",
+        "description": "Interactive apps that solve real problems for your business.",
+    },
+    {
+        "emoji": "🛒",
+        "title": "E-commerce",
+        "description": "Online stores that make selling your products simple and seamless.",
+    },
+    {
+        "emoji": "📊",
+        "title": "Dashboards",
+        "description": "Data visualization tools to help you make informed decisions.",
+    },
+]
+
+
+# ==============================================================================
 # PROJECTS / PORTFOLIO
 # ==============================================================================
 

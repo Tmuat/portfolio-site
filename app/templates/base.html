@@ -40,6 +40,11 @@
     <!-- Tailwind CSS -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/tailwind.css') }}">
 
+    <!-- Theme CSS Files -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme-minimal.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme-modern.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme-tech.css') }}">
+
     <!-- Google Fonts for Themes -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,6 +52,9 @@
 
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- HTMX -->
+    <script src="https://unpkg.com/htmx.org@1.9.10" integrity="sha384-D1Kt99CQMDuVetoL1lrYwg5t+9QdHe7NLX/SoJYkXDFfX37iInKRy5xLSi8nO7UC" crossorigin="anonymous"></script>
 
     <!-- Theme Switcher (loaded early to prevent FOUC) -->
     <script src="{{ url_for('static', filename='js/theme-switcher.js') }}"></script>
@@ -102,14 +110,28 @@
         </div>
     </div>
 
+    <!-- Color Scheme Switcher (Light/Dark Mode for Minimal Theme) -->
+    <div class="scheme-toggle-container fixed top-6 left-6 z-50">
+        <button
+            type="button"
+            data-scheme-toggle="toggle"
+            class="scheme-toggle-btn bg-white dark:bg-gray-800 rounded-full shadow-lg p-3 transition-all duration-200 hover:shadow-xl"
+            aria-label="Toggle Light/Dark Mode"
+            title="Toggle Light/Dark Mode"
+        >
+            <i class="fas fa-sun text-lg" aria-hidden="true"></i>
+            <i class="fas fa-moon text-lg" aria-hidden="true"></i>
+        </button>
+    </div>
+
     {% block content %}{% endblock %}
 
     <!-- Footer -->
     <footer class="bg-gray-900 text-white py-8">
         <div class="container mx-auto px-4 text-center">
             <p class="mb-2">&copy; {{ current_year }} {{ site_name }}. All rights reserved.</p>
-            <p class="text-gray-400 text-sm">{{ site_address }}</p>
-            <p class="text-gray-400 text-sm mt-2">
+            <p class="text-gray-400 dark:text-white text-sm">{{ site_address }}</p>
+            <p class="text-gray-400 dark:text-white text-sm mt-2">
                 <a href="tel:{{ site_phone }}" class="hover:text-white transition">{{ site_phone }}</a> |
                 <a href="mailto:{{ site_email }}" class="hover:text-white transition">{{ site_email }}</a>
             </p>

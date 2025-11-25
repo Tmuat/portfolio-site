@@ -75,11 +75,6 @@
     opacity: 0;
 }
 
-.theme-modern .delay-1 { animation-delay: 0.2s; }
-.theme-modern .delay-2 { animation-delay: 0.4s; }
-.theme-modern .delay-3 { animation-delay: 0.6s; }
-.theme-modern .delay-4 { animation-delay: 0.8s; }
-
 /* ==============================================================================
    HOVER EFFECTS
    ============================================================================== */
@@ -218,9 +213,25 @@
     z-index: 1;
 }
 
-/* Center align hero content for modern theme */
-.theme-modern #hero {
-    @apply text-center;
+/* Hide centered layout on modern theme, show split layout */
+.theme-modern .hero-centered-layout {
+    display: none;
+}
+
+.theme-modern .modern-hero-split {
+    display: block;
+}
+
+/* Hide tech terminal on modern theme */
+.theme-modern .tech-terminal {
+    display: none;
+}
+
+/* Hide tech background effects on modern theme */
+.theme-modern .hero-grid-bg,
+.theme-modern .hero-blur-cyan,
+.theme-modern .hero-blur-purple {
+    display: none;
 }
 
 /* Hero text with vibrant pink gradient */
@@ -306,21 +317,252 @@
 }
 
 /* ==============================================================================
-   UTILITY CLASSES
+   MODERN SPLIT-SCREEN HERO SECTION
    ============================================================================== */
 
-html.theme-modern {
-    scroll-behavior: smooth;
+/* Split hero layout */
+.theme-modern .modern-hero-split {
+    @apply min-h-screen flex items-center justify-center relative;
 }
 
-.theme-modern .container-narrow {
-    @apply max-w-4xl mx-auto;
+/* Animated background shapes */
+.theme-modern .modern-shape-1,
+.theme-modern .modern-shape-2,
+.theme-modern .modern-shape-3 {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.15;
+    pointer-events: none;
+    z-index: 1;
 }
 
-.theme-modern .container-medium {
-    @apply max-w-6xl mx-auto;
+.theme-modern .modern-shape-1 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, #f093fb 0%, transparent 70%);
+    top: -10%;
+    left: -5%;
+    animation: float 20s ease-in-out infinite;
+    filter: blur(60px);
 }
 
-.theme-modern .container-wide {
-    @apply max-w-7xl mx-auto;
+.theme-modern .modern-shape-2 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, #667eea 0%, transparent 70%);
+    bottom: 10%;
+    right: 10%;
+    animation: float 15s ease-in-out infinite reverse;
+    filter: blur(50px);
+}
+
+.theme-modern .modern-shape-3 {
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, #f5576c 0%, transparent 70%);
+    top: 40%;
+    right: -5%;
+    animation: float 18s ease-in-out infinite;
+    animation-delay: 2s;
+    filter: blur(40px);
+}
+
+/* Badge element */
+.theme-modern .modern-badge {
+    @apply inline-block px-6 py-2 rounded-full text-sm font-bold;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(240, 147, 251, 0.5);
+    color: white;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 20px rgba(240, 147, 251, 0.3);
+    animation: slideInLeft 0.8s ease-out forwards;
+    opacity: 0;
+}
+
+/* Modern hero title */
+.theme-modern .modern-hero-title {
+    @apply text-6xl md:text-7xl lg:text-8xl font-bold leading-tight mb-0;
+    color: white;
+    text-align: left;
+}
+
+/* Individual title words with staggered animation */
+.theme-modern .modern-title-word {
+    @apply inline-block mr-4;
+    animation: wordSlideIn 0.8s ease-out forwards;
+    opacity: 0;
+}
+
+.theme-modern .modern-title-word:nth-child(1) {
+    animation-delay: 0.2s;
+}
+
+.theme-modern .modern-title-word:nth-child(2) {
+    animation-delay: 0.4s;
+}
+
+.theme-modern .modern-title-word:nth-child(3) {
+    animation-delay: 0.6s;
+}
+
+.theme-modern .modern-title-word:nth-child(4) {
+    animation-delay: 0.8s;
+}
+
+@keyframes wordSlideIn {
+    from {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Muat Digital brand text */
+.theme-modern .modern-brand-text {
+    @apply text-7xl md:text-8xl lg:text-9xl font-bold;
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 50%, #667eea 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-align: left;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    padding-bottom: 0.2em;
+    animation: brandFadeIn 1s ease-out forwards;
+    animation-delay: 0.9s;
+    opacity: 0;
+    filter: drop-shadow(0 4px 30px rgba(240, 147, 251, 0.6));
+}
+
+@keyframes brandFadeIn {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Animated gradient underline */
+.theme-modern .modern-underline {
+    height: 6px;
+    background: linear-gradient(90deg, #f093fb 0%, #f5576c 50%, #667eea 100%);
+    border-radius: 3px;
+    max-width: 300px;
+    animation: underlineGrow 1.2s ease-out forwards;
+    transform-origin: left;
+    transform: scaleX(0);
+    box-shadow: 0 4px 20px rgba(240, 147, 251, 0.5);
+}
+
+@keyframes underlineGrow {
+    to {
+        transform: scaleX(1);
+    }
+}
+
+/* Subtitle */
+.theme-modern .modern-subtitle {
+    @apply text-xl md:text-2xl text-white/90 leading-relaxed;
+    text-align: left;
+    animation: fadeInUp 1s ease-out forwards;
+    animation-delay: 1s;
+    opacity: 0;
+}
+
+@keyframes fadeInUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* CTA group */
+.theme-modern .modern-cta-group {
+    animation: fadeInUp 1s ease-out forwards;
+    animation-delay: 1.2s;
+    opacity: 0;
+}
+
+/* Social links */
+.theme-modern .modern-social {
+    animation: fadeInUp 1s ease-out forwards;
+    animation-delay: 1.4s;
+    opacity: 0;
+}
+
+/* Glassmorphism card on right side */
+.theme-modern .modern-glass-card {
+    @apply p-8 rounded-3xl;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3),
+                inset 0 0 20px rgba(255, 255, 255, 0.05);
+    animation: floatUp 1s ease-out forwards;
+    animation-delay: 1s;
+    opacity: 0;
+    transform: translateY(50px);
+}
+
+@keyframes floatUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Stat icons in glass card */
+.theme-modern .modern-stat-icon {
+    @apply w-16 h-16 rounded-full flex items-center justify-center text-2xl;
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    box-shadow: 0 10px 30px rgba(240, 147, 251, 0.4);
+}
+
+/* Content animations */
+.theme-modern .modern-content-left {
+    animation: slideInLeft 1s ease-out forwards;
+}
+
+.theme-modern .modern-content-right {
+    animation: slideInRight 1s ease-out forwards;
+    animation-delay: 0.5s;
+}
+
+/* Mobile responsive */
+@media (max-width: 1024px) {
+    .theme-modern .modern-hero-title {
+        @apply text-5xl md:text-6xl;
+        text-align: center;
+    }
+
+    .theme-modern .modern-badge {
+        @apply mx-auto;
+    }
+
+    .theme-modern .modern-brand-text {
+        @apply text-6xl md:text-7xl;
+        text-align: center;
+    }
+
+    .theme-modern .modern-subtitle {
+        text-align: center;
+    }
+
+    .theme-modern .modern-cta-group {
+        @apply justify-center;
+    }
+
+    .theme-modern .modern-underline {
+        @apply mx-auto;
+    }
 }

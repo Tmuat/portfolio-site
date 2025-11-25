@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Configure dark mode variant for Tailwind v4 - enables class-based dark mode */
+@variant dark (&:where(.dark, .dark *));
+
 /* Import theme-specific CSS files */
 @import "./theme-minimal.css";
 @import "./theme-modern.css";
@@ -64,13 +67,72 @@
 }
 
 /* ==============================================================================
+   COLOR SCHEME SWITCHER (LIGHT/DARK MODE)
+   ============================================================================== */
+
+/* Hide scheme toggle on modern and tech themes (they don't support light/dark) */
+.theme-modern .scheme-toggle-container,
+.theme-tech .scheme-toggle-container {
+  @apply hidden;
+}
+
+/* Base scheme toggle button styles for minimal theme */
+.theme-minimal .scheme-toggle-btn {
+  @apply bg-white border border-gray-200 text-gray-900;
+}
+
+.theme-minimal.dark .scheme-toggle-btn {
+  @apply bg-slate-800 border border-white text-gray-100;
+}
+
+/* Icon visibility based on current scheme */
+/* Light mode: show moon icon (to switch to dark) */
+.theme-minimal:not(.dark) .scheme-toggle-btn .fa-sun {
+  @apply hidden;
+}
+
+.theme-minimal:not(.dark) .scheme-toggle-btn .fa-moon {
+  @apply inline;
+}
+
+/* Dark mode: show sun icon (to switch to light) */
+.theme-minimal.dark .scheme-toggle-btn .fa-sun {
+  @apply inline;
+}
+
+.theme-minimal.dark .scheme-toggle-btn .fa-moon {
+  @apply hidden;
+}
+
+/* Hover states for scheme toggle */
+.theme-minimal:not(.dark) .scheme-toggle-btn:hover {
+  @apply bg-gray-100 border-gray-300;
+}
+
+.theme-minimal.dark .scheme-toggle-btn:hover {
+  @apply bg-slate-700 border-blue-500;
+}
+
+/* Mobile responsive - adjust size */
+@media (max-width: 640px) {
+  .scheme-toggle-btn {
+    @apply p-2 text-base;
+  }
+}
+
+/* ==============================================================================
    THEME BASE STYLES
    ============================================================================== */
 
 /* MINIMAL THEME - Clean, spacious, professional */
 body.theme-minimal {
-  @apply bg-gray-50 text-gray-900;
+  @apply bg-white text-gray-900;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* MINIMAL THEME - Dark mode override */
+body.theme-minimal.dark {
+  @apply bg-slate-900 text-white;
 }
 
 /* MODERN THEME - Bold, dynamic, gradient-heavy */
@@ -97,6 +159,24 @@ body {
 /* Ensure theme toggle is visible on all themes */
 .theme-minimal .theme-toggle-wrapper {
   @apply bg-white border border-gray-200 shadow-lg;
+}
+
+/* Dark mode override for minimal theme toggle wrapper */
+.theme-minimal.dark .theme-toggle-wrapper {
+  @apply bg-slate-800 border-slate-700 shadow-lg;
+}
+
+/* Dark mode override for minimal theme toggle buttons */
+.theme-minimal.dark .theme-toggle-btn {
+  @apply text-white;
+}
+
+.theme-minimal.dark .theme-toggle-btn:hover:not(.active) {
+  @apply bg-slate-700 text-white;
+}
+
+.theme-minimal.dark .theme-toggle-btn.active {
+  @apply text-white;
 }
 
 .theme-modern .theme-toggle-wrapper {
@@ -135,3 +215,61 @@ body {
 .theme-tech .theme-toggle-btn.active {
   @apply bg-cyan-500/20 text-cyan-300 border border-cyan-500/50;
 }
+
+/* ==============================================================================
+   SHARED UTILITIES (used across all themes)
+   ============================================================================== */
+
+/* Staggered animation delays - used by all themes */
+.delay-1 { animation-delay: 0.2s; }
+.delay-2 { animation-delay: 0.4s; }
+.delay-3 { animation-delay: 0.6s; }
+.delay-4 { animation-delay: 0.8s; }
+
+/* Container max widths - consistent across all themes */
+.container-narrow {
+  @apply max-w-4xl mx-auto;
+}
+
+.container-medium {
+  @apply max-w-6xl mx-auto;
+}
+
+.container-wide {
+  @apply max-w-7xl mx-auto;
+}
+
+/* Smooth scrolling - enabled for all themes */
+html.theme-minimal,
+html.theme-modern,
+html.theme-tech {
+  scroll-behavior: smooth;
+}
+
+/* ==============================================================================
+   THEME-SPECIFIC HERO LAYOUTS
+   ============================================================================== */
+
+/* Hide modern split layout on minimal and tech themes */
+.theme-minimal .modern-hero-split,
+.theme-tech .modern-hero-split {
+  display: none;
+}
+
+/* Hide modern shapes on minimal and tech themes */
+.theme-minimal .modern-shape-1,
+.theme-minimal .modern-shape-2,
+.theme-minimal .modern-shape-3,
+.theme-tech .modern-shape-1,
+.theme-tech .modern-shape-2,
+.theme-tech .modern-shape-3 {
+  display: none;
+}
+
+/* Show centered layout on minimal and tech themes */
+.theme-minimal .hero-centered-layout,
+.theme-tech .hero-centered-layout {
+  display: block;
+}
+
+/* Hide centered layout on modern theme (handled in theme-modern.css) */

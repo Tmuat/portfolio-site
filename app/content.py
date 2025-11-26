@@ -5,7 +5,12 @@ This module contains all content for the portfolio site organized in a structure
 Content is theme-agnostic and works across all design variations (Minimal, Modern, Tech).
 
 To customize: Replace placeholder values with your actual information.
+Projects are loaded from app/data/projects.yaml for easy editing.
 """
+
+import os
+
+import yaml
 
 # ==============================================================================
 # PERSONAL INFORMATION
@@ -105,57 +110,28 @@ SERVICES = [
 # PROJECTS / PORTFOLIO
 # ==============================================================================
 
+# Projects are loaded from app/data/projects.yaml
 # Each project should include:
-# - title: Project name
-# - description: Brief overview (1-2 sentences)
-# - tech_stack: List of technologies used
-# - image: Screenshot/thumbnail (place in app/static/images/projects/)
-# - live_url: Link to live demo (optional)
-# - github_url: Link to GitHub repo (optional)
-# - featured: Whether to highlight this project
+# - title: Project name (required)
+# - description: Brief overview (required)
+# - image: Screenshot/thumbnail in app/static/images/projects/ (required)
+# - type: "live" or "example" (required)
+# - url: Link to live site (only for type: "live")
+# - featured: Whether to highlight this project (default: false)
 
-PROJECTS = [
-    {
-        "title": "Multi-Theme Portfolio Site",
-        "description": "A production-ready Flask portfolio with switchable design themes, "
-        "featuring secure contact forms, email notifications, and modern UI/UX.",
-        "tech_stack": ["Python", "Flask", "Tailwind CSS", "JavaScript", "pytest"],
-        "image": "projects/portfolio-site.jpg",  # TODO: Add screenshot
-        "live_url": "",  # TODO: Add when deployed
-        "github_url": "https://github.com/yourusername/portfolio-site",  # TODO: Update
-        "featured": True,
-    },
-    {
-        "title": "E-Commerce API",
-        "description": "RESTful API for an e-commerce platform with JWT authentication, "
-        "product management, and order processing capabilities.",
-        "tech_stack": ["Python", "Flask", "PostgreSQL", "JWT", "Docker"],
-        "image": "projects/ecommerce-api.jpg",  # TODO: Add screenshot
-        "live_url": "",
-        "github_url": "https://github.com/yourusername/ecommerce-api",  # TODO: Update
-        "featured": True,
-    },
-    {
-        "title": "Task Management Dashboard",
-        "description": "Real-time collaborative task manager with drag-and-drop interface, "
-        "team features, and progress tracking.",
-        "tech_stack": ["React", "Node.js", "MongoDB", "Socket.io", "Redux"],
-        "image": "projects/task-manager.jpg",  # TODO: Add screenshot
-        "live_url": "https://taskmanager-demo.example.com",  # TODO: Update
-        "github_url": "https://github.com/yourusername/task-manager",  # TODO: Update
-        "featured": True,
-    },
-    {
-        "title": "Weather Analytics App",
-        "description": "Weather data visualization tool integrating multiple APIs with "
-        "historical trends and location-based forecasts.",
-        "tech_stack": ["Vue.js", "Python", "FastAPI", "Chart.js", "Redis"],
-        "image": "projects/weather-app.jpg",  # TODO: Add screenshot
-        "live_url": "",
-        "github_url": "",
-        "featured": False,
-    },
-]
+
+def _load_projects_from_yaml():
+    """Load projects from YAML file with graceful fallback."""
+    yaml_path = os.path.join(os.path.dirname(__file__), "data", "projects.yaml")
+    try:
+        with open(yaml_path, encoding="utf-8") as f:
+            data = yaml.safe_load(f)
+            return data.get("projects", []) if data else []
+    except (FileNotFoundError, yaml.YAMLError):
+        return []
+
+
+PROJECTS = _load_projects_from_yaml()
 
 
 # ==============================================================================

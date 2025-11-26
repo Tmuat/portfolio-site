@@ -183,9 +183,9 @@
         </p>
         {% endif %}
 
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="flex flex-wrap justify-center gap-8">
             {% for project in projects %}
-            <div class="fade-in delay-{{ loop.index }}">
+            <div class="fade-in delay-{{ loop.index }} w-full max-w-sm">
                 {{ macros.project_card(project) }}
             </div>
             {% endfor %}
@@ -205,7 +205,7 @@
 {# =========================================================================
    REVIEWS SECTION (Optional) - Client testimonials
    ========================================================================= #}
-{% if reviews and reviews|length > 0 %}
+{% if reviews_enabled and reviews and reviews|length > 0 %}
 <section id="reviews" class="py-32 px-6">
     <div class="container-wide px-4">
         {{ macros.section_header("What Clients Say", "Testimonials from people I've worked with") }}

@@ -273,3 +273,13 @@ html.theme-tech {
 }
 
 /* Hide centered layout on modern theme (handled in theme-modern.css) */
+
+/* ==============================================================================
+   MVP CONFIGURATION - Hide theme switcher UI
+   Remove this section to restore full theme switching functionality
+   ============================================================================== */
+
+/* Hide theme selection buttons (keep scheme toggle visible) */
+.theme-toggle-container {
+  display: none !important;
+}

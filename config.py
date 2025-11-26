@@ -10,8 +10,8 @@ from typing import Any
 
 from dotenv import load_dotenv
 
-# Load environment variables from .env file
-load_dotenv()
+# Load environment variables from .env file (override=True to pick up changes)
+load_dotenv(override=True)
 
 
 class Config:
@@ -67,6 +67,9 @@ class Config:
     SITE_EMAIL: str = os.environ.get("SITE_EMAIL", "contact@example.com")
     SITE_ADDRESS: str = os.environ.get("SITE_ADDRESS", "Your Address, City, Country")
     GA_TRACKING_ID: str | None = os.environ.get("GA_TRACKING_ID")
+
+    # Reviews Section Toggle
+    REVIEWS_ENABLED: bool = os.environ.get("REVIEWS_ENABLED", "False").lower() == "true"
 
     # Content Security Policy
     # Adjust if you need to allow additional external resources

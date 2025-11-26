@@ -77,27 +77,32 @@ class TestSkills:
 
 
 class TestProjects:
-    """Test projects/portfolio structure."""
+    """Test projects/portfolio structure (loaded from YAML)."""
 
     def test_projects_is_list(self):
-        """Projects should be a list."""
+        """Projects should be a list (can be empty if no projects defined)."""
         assert isinstance(content.PROJECTS, list)
-        assert len(content.PROJECTS) > 0
 
     def test_each_project_has_required_fields(self):
         """Each project should have required fields."""
-        required_fields = ["title", "description", "tech_stack", "image"]
+        required_fields = ["title", "description", "image", "type"]
         for project in content.PROJECTS:
             for field in required_fields:
                 assert field in project, f"Project missing field: {field}"
 
-    def test_project_tech_stack_is_list(self):
-        """Tech stack should be a list of strings."""
+    def test_project_type_is_valid(self):
+        """Project type should be 'live' or 'example'."""
         for project in content.PROJECTS:
-            assert isinstance(project["tech_stack"], list)
-            assert len(project["tech_stack"]) > 0
-            for tech in project["tech_stack"]:
-                assert isinstance(tech, str)
+            assert project.get("type") in [
+                "live",
+                "example",
+            ], f"Project '{project.get('title')}' has invalid type"
+
+    def test_live_projects_have_url(self):
+        """Live projects should have a URL."""
+        for project in content.PROJECTS:
+            if project.get("type") == "live":
+                assert project.get("url"), f"Live project '{project.get('title')}' missing URL"
 
     def test_get_featured_projects_filters_correctly(self):
         """Helper should return only featured projects."""
@@ -105,11 +110,6 @@ class TestProjects:
         assert isinstance(featured, list)
         for project in featured:
             assert project.get("featured") is True
-
-    def test_at_least_one_featured_project(self):
-        """There should be at least one featured project."""
-        featured = content.get_featured_projects()
-        assert len(featured) >= 1
 
 
 class TestSections:

@@ -1,0 +1,23 @@
+# Portfolio Projects Configuration
+# Each project can have:
+#   - title: Project name (required)
+#   - description: Brief description (required)
+#   - image: Path relative to static/images/ (required)
+#   - type: "live" or "example" (required)
+#   - url: Link to live site (only for type: "live")
+#   - featured: true/false - show on homepage (default: false)
+
+projects:
+  - title: "JA Guttering"
+    description: "A modern single page website for a locally run guttering business."
+    image: "projects/ja-guttering.jpg"
+    type: "live"
+    url: "https://www.jadams-gutters.co.uk/"
+    featured: true
+# Example project entry:
+#   - title: "Client Website"
+#     description: "A modern business website built for a local company."
+#     image: "projects/client-site.jpg"
+#     type: "live"
+#     url: "https://example.com"
+#     featured: true

@@ -18,22 +18,26 @@ class TestThemeSwitcherUI:
         assert response.status_code == 200
         assert b"theme-switcher.js" in response.data
 
-    def test_theme_toggle_container_present(self, client):
-        """Theme toggle container should be present on homepage."""
+    def test_theme_toggle_container_hidden(self, client):
+        """Theme toggle container should be hidden in DOM for MVP."""
         response = client.get("/")
-        assert response.status_code == 200
-        assert b"theme-toggle-container" in response.data
-        assert b"theme-toggle-wrapper" in response.data
+        html = response.data.decode("utf-8")
+        # Container exists but has hidden class
+        assert "theme-toggle-container" in html
+        assert "theme-toggle-wrapper" in html
+        assert 'theme-toggle-container fixed top-6 right-6 z-50 hidden' in html
 
-    def test_all_three_theme_buttons_present(self, client):
-        """All three theme toggle buttons should be present."""
+    def test_theme_buttons_exist_but_hidden(self, client):
+        """Theme buttons should exist in DOM but be hidden for MVP."""
         response = client.get("/")
         html = response.data.decode("utf-8")
 
-        # Check for all three theme buttons
+        # Buttons still in DOM (preserved for future restoration)
         assert 'data-theme-toggle="minimal"' in html
         assert 'data-theme-toggle="modern"' in html
         assert 'data-theme-toggle="tech"' in html
+        # Container is hidden
+        assert 'theme-toggle-container fixed top-6 right-6 z-50 hidden' in html
 
     def test_theme_buttons_have_labels(self, client):
         """Theme buttons should have descriptive labels."""
@@ -291,12 +295,22 @@ class TestSchemeSwitcherIntegration:
         assert "theme-toggle-container" in html
         assert "scheme-toggle-container" in html
 
-    def test_theme_switcher_in_top_right(self, client):
-        """Theme switcher should be in top-right corner."""
+    def test_theme_switcher_in_top_right_hidden(self, client):
+        """Theme switcher should be in top-right corner but hidden for MVP."""
         response = client.get("/")
         html = response.data.decode("utf-8")
 
-        assert 'class="theme-toggle-container fixed top-6 right-6' in html
+        assert 'class="theme-toggle-container fixed top-6 right-6 z-50 hidden"' in html
+
+    def test_scheme_toggle_remains_visible(self, client):
+        """Color scheme toggle (light/dark) should remain visible for MVP."""
+        response = client.get("/")
+        html = response.data.decode("utf-8")
+
+        # Scheme toggle should be present WITHOUT hidden class
+        assert "scheme-toggle-container" in html
+        assert 'class="scheme-toggle-container fixed top-6 left-6 z-50"' in html
+        assert 'data-scheme-toggle="toggle"' in html
 
     def test_scheme_switcher_only_visible_on_minimal(self, client):
         """Scheme switcher should only be visible on minimal theme."""

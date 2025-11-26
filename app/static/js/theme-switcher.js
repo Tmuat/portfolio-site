@@ -410,11 +410,12 @@ const ThemeSwitcher = (function () {
    * Loads saved theme and scheme, sets up UI
    */
   function init() {
-    // Load theme from storage
-    const savedTheme = loadThemeFromStorage();
-    currentTheme = savedTheme;
+    // Force minimal theme for MVP - remove this block to restore theme switching
+    // Original code: const savedTheme = loadThemeFromStorage(); currentTheme = savedTheme;
+    currentTheme = "minimal";
+    saveThemeToStorage("minimal");
 
-    // Load scheme from storage
+    // Load scheme from storage (keep light/dark toggle functional)
     const savedScheme = loadSchemeFromStorage();
     currentScheme = savedScheme;
 

@@ -28,3 +28,6 @@ gunicorn==21.2.0
 
 # Redis for Distributed Rate Limiting
 redis==5.0.1
+
+# YAML parsing for content files
+PyYAML==6.0.1

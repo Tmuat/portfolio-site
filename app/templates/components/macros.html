@@ -51,9 +51,14 @@
 {# ---------------------------------------------------------------------------
    PROJECT CARD
    Usage: {{ project_card(project_data) }}
+   Projects loaded from app/data/projects.yaml with fields:
+   - title, description, image (required)
+   - type: "live" or "example"
+   - url: link for live sites
+   - featured: true/false
    --------------------------------------------------------------------------- #}
 {% macro project_card(project) %}
-<div class="card card-hover hover-lift">
+<div class="card card-hover hover-lift flex flex-col h-full">
     {% if project.image %}
     <div class="mb-4 rounded-lg overflow-hidden bg-gray-200 h-48">
         <img src="{{ url_for('static', filename='images/' + project.image) }}"
@@ -66,37 +71,18 @@
     <h3 class="text-2xl font-bold mb-3">{{ project.title }}</h3>
     <p class="text-gray-600 dark:text-white mb-4">{{ project.description }}</p>
 
-    {# Tech stack pills #}
-    <div class="flex flex-wrap gap-2 mb-4">
-        {% for tech in project.tech_stack %}
-        <span class="bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-white px-3 py-1 rounded-full text-xs font-medium">
-            {{ tech }}
-        </span>
-        {% endfor %}
-    </div>
-
-    {# Project links #}
-    <div class="flex gap-3">
-        {% if project.live_url %}
-        <a href="{{ project.live_url }}"
+    {# Visit Site button - only for live projects with a URL #}
+    {% if project.type == 'live' and project.url %}
+    <div class="mt-auto pt-4">
+        <a href="{{ project.url }}"
            target="_blank"
            rel="noopener noreferrer"
-           class="inline-flex items-center text-blue-600 hover:text-blue-700 font-medium">
+           class="inline-flex items-center justify-center w-full px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition-colors duration-200">
             <i class="fas fa-external-link-alt mr-2"></i>
-            Live Demo
+            Visit Site
         </a>
-        {% endif %}
-
-        {% if project.github_url %}
-        <a href="{{ project.github_url }}"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="inline-flex items-center text-gray-700 dark:text-white hover:text-gray-900 dark:hover:text-white font-medium">
-            <i class="fab fa-github mr-2"></i>
-            Code
-        </a>
-        {% endif %}
     </div>
+    {% endif %}
 </div>
 {% endmacro %}
 

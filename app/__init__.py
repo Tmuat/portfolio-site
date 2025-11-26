@@ -457,6 +457,7 @@ def register_template_context(app: Flask) -> None:
             "ga_tracking_id": app.config.get("GA_TRACKING_ID"),
             "recaptcha_enabled": app.config.get("RECAPTCHA_ENABLED"),
             "recaptcha_site_key": app.config.get("RECAPTCHA_SITE_KEY"),
+            "reviews_enabled": app.config.get("REVIEWS_ENABLED"),
             "current_year": datetime.now().year,
         }
 
